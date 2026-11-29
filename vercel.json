@@ -3,12 +3,20 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/subform", "destination": "/submission", "permanent": true }
+    { "source": "/subform", "destination": "/submission", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/terms-disclaimer.html", "destination": "/terms-disclaimer", "permanent": true },
+    { "source": "/privacy-policy/", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/terms-disclaimer/", "destination": "/terms-disclaimer", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms-disclaimer", "destination": "/terms-disclaimer.html" },
     {
       "source": "/((?!api/|@.*|__.*|.*\\..*).*)",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     }
   ]
 }
