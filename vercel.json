@@ -7,13 +7,16 @@
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true },
     { "source": "/terms-disclaimer.html", "destination": "/terms-disclaimer", "permanent": true },
+    { "source": "/mca-refinance-commercial-real-estate.html", "destination": "/mca-refinance-commercial-real-estate", "permanent": true },
     { "source": "/privacy-policy/", "destination": "/privacy-policy", "permanent": true },
-    { "source": "/terms-disclaimer/", "destination": "/terms-disclaimer", "permanent": true }
+    { "source": "/terms-disclaimer/", "destination": "/terms-disclaimer", "permanent": true },
+    { "source": "/mca-refinance-commercial-real-estate/", "destination": "/mca-refinance-commercial-real-estate", "permanent": true }
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
     { "source": "/terms-disclaimer", "destination": "/terms-disclaimer.html" },
+    { "source": "/mca-refinance-commercial-real-estate", "destination": "/mca-refinance-commercial-real-estate.html" },
     {
       "source": "/((?!api/|@.*|__.*|.*\\..*).*)",
       "destination": "/spa.html"

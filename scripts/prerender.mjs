@@ -32,11 +32,17 @@ function inject(template, route, body) {
     throw new Error('Built index.html is missing <meta name="description">.');
   }
 
-  const json = JSON.stringify(BUSINESS_JSON_LD).replaceAll("<", "\\u003c");
+  const jsonLdBlocks = [BUSINESS_JSON_LD, ...(route.jsonLd ?? [])];
+  const jsonScripts = jsonLdBlocks
+    .map(
+      (block) =>
+        `<script type="application/ld+json">${JSON.stringify(block).replaceAll("<", "\\u003c")}</script>`
+    )
+    .join("\n    ");
   const headExtras = [
     `<link rel="canonical" href="${escapeHtml(canonicalUrl(route.path))}" />`,
     `<meta name="gys-prerender-path" content="${escapeHtml(route.path)}" />`,
-    `<script type="application/ld+json">${json}</script>`,
+    jsonScripts,
   ].join("\n    ");
 
   return template
@@ -68,6 +74,19 @@ function assertPage(route, html) {
   }
   if (!html.includes('"@type":["FinancialService","LocalBusiness"]')) {
     problems.push("JSON-LD type was not applied");
+  }
+  const rootHtml = html.split('<div id="root">')[1] ?? "";
+  for (const block of route.jsonLd ?? []) {
+    const type = JSON.stringify(block["@type"]);
+    if (!html.includes(`"@type":${type}`)) {
+      problems.push(`missing JSON-LD type ${type}`);
+    }
+    if (block["@type"] === "FAQPage") {
+      const question = block.mainEntity?.[0]?.name;
+      if (!question || !rootHtml.includes(question)) {
+        problems.push("FAQ question missing from the page body");
+      }
+    }
   }
   if (html.includes('content="noindex"')) {
     problems.push("public page was marked noindex");

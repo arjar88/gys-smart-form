@@ -450,6 +450,14 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
               ))}
             </div>
             <div className="mt-12 text-center">
+              <p className="mb-8 text-base leading-relaxed sm:text-lg">
+                <a
+                  href="/mca-refinance-commercial-real-estate"
+                  className="font-bold text-gys-navy underline decoration-gys-gold underline-offset-4 hover:text-gys-label"
+                >
+                  Refinance MCA balances with commercial real estate
+                </a>
+              </p>
               <PillButton href={CALENDLY_URL}>Schedule a Consultation</PillButton>
             </div>
           </div>
@@ -614,6 +622,12 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
             </a>
             <a href="/terms-disclaimer" className="underline hover:text-gys-gold">
               Terms & Disclaimers
+            </a>
+            <a
+              href="/mca-refinance-commercial-real-estate"
+              className="underline hover:text-gys-gold"
+            >
+              MCA Refinance
             </a>
           </div>
           <p className="mt-8 text-sm text-white/90">

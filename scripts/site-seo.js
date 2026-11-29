@@ -1,3 +1,5 @@
+import { MCA_FAQ_JSON_LD, MCA_PAGE, MCA_PATH } from "../src/content/mcaRefinance.js";
+
 // Canonical host is the apex domain. www.gysmortgage.com 308s to https://gysmortgage.com/.
 export const CANONICAL_ORIGIN = "https://gysmortgage.com";
 
@@ -25,6 +27,14 @@ export const PUBLIC_ROUTES = [
     description:
       "GYS Mortgage is a commercial mortgage brokerage. We arrange financing and do not make loans or credit decisions.",
     marker: "Broker, Not a Lender",
+  },
+  {
+    path: MCA_PATH,
+    file: "mca-refinance-commercial-real-estate.html",
+    title: MCA_PAGE.title,
+    description: MCA_PAGE.description,
+    marker: MCA_PAGE.h1,
+    jsonLd: [MCA_FAQ_JSON_LD],
   },
 ];
 
