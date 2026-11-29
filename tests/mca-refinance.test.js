@@ -1,18 +1,32 @@
 import { describe, expect, it } from "vitest";
 import {
   MCA_BROKER,
+  MCA_EXCLUDED,
   MCA_FAQ_JSON_LD,
   MCA_FAQS,
+  MCA_FIT_POINTS,
+  MCA_LOAN_SIZE,
+  MCA_LOANS,
   MCA_PAGE,
   MCA_PATH,
+  MCA_PROGRAMS_INTRO,
+  MCA_PROPERTY,
+  MCA_STEPS,
 } from "../src/content/mcaRefinance.js";
 import { PUBLIC_ROUTES, canonicalUrl, sitemapXml } from "../scripts/site-seo.js";
 
 const copy = JSON.stringify({
   MCA_PAGE,
   MCA_BROKER,
+  MCA_EXCLUDED,
   MCA_FAQS,
   MCA_FAQ_JSON_LD,
+  MCA_FIT_POINTS,
+  MCA_LOAN_SIZE,
+  MCA_LOANS,
+  MCA_PROGRAMS_INTRO,
+  MCA_PROPERTY,
+  MCA_STEPS,
 });
 
 describe("MCA refinance copy", () => {
@@ -40,20 +54,28 @@ describe("MCA refinance copy", () => {
     expect(copy).toContain("$100K to $10M");
   });
 
-  it("does not publish placeholders or lender, relief, or client-ownership wording", () => {
+  it("uses the confirmed payoff, property, and approval facts", () => {
+    expect(copy).toMatch(/paid directly at closing/);
+    expect(copy).toMatch(/borrower's sign-off/);
+    expect(copy).toMatch(/population of at least 5,000/);
+    expect(copy).toMatch(/primary residences and rural land/);
+    expect(copy).toMatch(/residential investment property/);
+    expect(copy).toMatch(/subject to approval/);
+    expect(copy).toMatch(/\$100K to \$10M/);
+    expect(copy).toMatch(/arranges loans nationwide/);
+  });
+
+  it("does not publish placeholders, Calendly, relief, or client-ownership wording", () => {
     expect(copy).not.toMatch(/\[GABE/i);
+    expect(copy).not.toMatch(/calendly/i);
     expect(copy).not.toMatch(/go-to person/i);
     expect(copy).not.toMatch(/debt relief/i);
-    expect(copy).not.toMatch(/\blender\b/i);
+    expect(copy).not.toMatch(/brought this client|brought them|stay your client|stay their/i);
     expect(copy).not.toMatch(/makes (these|real estate|a |loans)/i);
-    expect(copy).not.toMatch(/we can lend|lends in|do you lend/i);
-    expect(copy).not.toMatch(/stay your client|stay their|brought them/i);
-    expect(copy).toMatch(/arranges/);
-    expect(copy).toMatch(/works with borrowers in all 50 states/);
-    expect(MCA_BROKER.updates).toBe(
-      "GYS Mortgage keeps you updated on the file from start to finish."
-    );
-    expect(MCA_BROKER.contact).toMatch(/gabriel@gysmortgage.com/);
-    expect(MCA_BROKER.contact).toMatch(/\(646\) 624-4897/);
+    expect(copy).not.toMatch(/we can lend|lends in|do you lend|GYS Mortgage is a lender/i);
+    expect(copy).not.toMatch(/for Gabe, not for publishing|business-purpose loans only/i);
+    expect(MCA_BROKER.loop).toMatch(/keep you updated on the file/);
+    expect(copy).toMatch(/gabriel@gysmortgage.com/);
+    expect(copy).toMatch(/\+1-646-624-4897/);
   });
 });

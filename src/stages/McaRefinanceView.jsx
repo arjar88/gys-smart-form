@@ -4,13 +4,16 @@ import {
   MCA_CONTACT,
   MCA_CTA,
   MCA_FAQS,
+  MCA_EXCLUDED,
   MCA_FIT_CLOSE,
   MCA_FIT_LEAD,
   MCA_FIT_NEXT,
   MCA_FIT_POINTS,
   MCA_LOANS,
+  MCA_LOAN_SIZE,
   MCA_PAGE,
   MCA_PROGRAMS_INTRO,
+  MCA_PROPERTY,
   MCA_SBA,
   MCA_STEPS,
 } from "../content/mcaRefinance.js";
@@ -61,6 +64,8 @@ export function McaRefinanceView() {
                 <li key={point}>{point}</li>
               ))}
             </ul>
+            <p className="mt-5 font-bold">{MCA_PROPERTY}</p>
+            <p className="mt-3 font-bold">{MCA_EXCLUDED}</p>
             <p className="mt-5">{MCA_FIT_CLOSE}</p>
           </section>
 
@@ -86,6 +91,7 @@ export function McaRefinanceView() {
               </section>
             ))}
             <p className="mt-8">{MCA_SBA}</p>
+            <p className="mt-5">{MCA_LOAN_SIZE}</p>
           </section>
 
           <section className="mt-14">
@@ -95,28 +101,27 @@ export function McaRefinanceView() {
             <p className="mt-5">{MCA_BROKER.intro}</p>
             <h3 className="mt-8 text-xl font-bold text-gys-navy">{MCA_BROKER.funderTitle}</h3>
             <p className="mt-3">{MCA_BROKER.funder}</p>
+            <h3 className="mt-8 text-xl font-bold text-gys-navy">{MCA_BROKER.loopTitle}</h3>
+            <p className="mt-3">{MCA_BROKER.loop}</p>
             <h3 className="mt-8 text-xl font-bold text-gys-navy">{MCA_BROKER.nextTitle}</h3>
             <p className="mt-3">{MCA_BROKER.next}</p>
-            <p className="mt-5">{MCA_BROKER.updates}</p>
-            <p className="mt-5">{MCA_BROKER.invite}</p>
             <h3 className="mt-8 text-xl font-bold text-gys-navy">{MCA_BROKER.askTitle}</h3>
             <p className="mt-3">{MCA_BROKER.ask}</p>
             <p className="mt-5">
-              Email{" "}
+              {MCA_BROKER.contactLead}{" "}
               <a
                 href={`mailto:${MCA_CONTACT.email}`}
                 className="font-bold text-gys-navy underline underline-offset-4 hover:text-gys-label"
               >
                 {MCA_CONTACT.email}
               </a>{" "}
-              or call{" "}
+              {MCA_BROKER.contactOr}{" "}
               <a
                 href={MCA_CONTACT.phoneHref}
                 className="font-bold text-gys-navy underline underline-offset-4 hover:text-gys-label"
               >
-                (646) 624-4897
+                {MCA_CONTACT.phoneDisplay}
               </a>
-              .
             </p>
           </section>
 
@@ -145,6 +150,22 @@ export function McaRefinanceView() {
                 className="inline-flex items-center justify-center rounded-full border border-gys-gold bg-gys-gold px-8 py-3 text-lg font-bold text-gys-navy transition hover:border-gys-navy hover:bg-white"
               >
                 {MCA_CTA.submitLabel}
+              </a>
+            </p>
+            <p className="mt-5">
+              {MCA_BROKER.contactLead}{" "}
+              <a
+                href={`mailto:${MCA_CONTACT.email}`}
+                className="font-bold text-gys-navy underline underline-offset-4 hover:text-gys-label"
+              >
+                {MCA_CONTACT.email}
+              </a>{" "}
+              {MCA_BROKER.contactOr}{" "}
+              <a
+                href={MCA_CONTACT.phoneHref}
+                className="font-bold text-gys-navy underline underline-offset-4 hover:text-gys-label"
+              >
+                {MCA_CONTACT.phoneDisplay}
               </a>
             </p>
           </section>
