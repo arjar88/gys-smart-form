@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MCA_BROKER,
+  MCA_CTA,
   MCA_EXCLUDED,
   MCA_FAQ_JSON_LD,
   MCA_FAQS,
@@ -13,11 +14,13 @@ import {
   MCA_PROPERTY,
   MCA_STEPS,
 } from "../src/content/mcaRefinance.js";
+import { SITE_DISCLAIMER } from "../src/components/SiteDisclaimer.jsx";
 import { PUBLIC_ROUTES, canonicalUrl, sitemapXml } from "../scripts/site-seo.js";
 
 const copy = JSON.stringify({
   MCA_PAGE,
   MCA_BROKER,
+  MCA_CTA,
   MCA_EXCLUDED,
   MCA_FAQS,
   MCA_FAQ_JSON_LD,
@@ -65,15 +68,24 @@ describe("MCA refinance copy", () => {
     expect(copy).toMatch(/arranges loans nationwide/);
   });
 
-  it("does not publish placeholders, Calendly, relief, or client-ownership wording", () => {
+  it("does not publish placeholders, relief, or client-ownership wording", () => {
     expect(copy).not.toMatch(/\[GABE/i);
-    expect(copy).not.toMatch(/calendly/i);
+    expect(copy).toContain("https://calendly.com/gabriel-gysmortgage");
+    expect(copy).not.toMatch(/nmls|license number/i);
     expect(copy).not.toMatch(/go-to person/i);
     expect(copy).not.toMatch(/debt relief/i);
     expect(copy).not.toMatch(/brought this client|brought them|stay your client|stay their/i);
     expect(copy).not.toMatch(/makes (these|real estate|a |loans)/i);
     expect(copy).not.toMatch(/we can lend|lends in|do you lend|GYS Mortgage is a lender/i);
     expect(copy).not.toMatch(/for Gabe, not for publishing|business-purpose loans only/i);
+    expect(copy).not.toMatch(/Prime \+ ?1\/3|Prime \+ ?3\/4|85%|all 50 states|about 3 weeks|financial documentation|moderate credit/i);
+    expect(copy).toMatch(/Rates tied to Prime; call for current pricing/);
+    expect(copy).toMatch(/plus applicable points and fees; subject to change/);
+    expect(copy).toMatch(/Higher LTV available, subject to lender approval/);
+    expect(copy).toMatch(/in as little as 3 weeks/);
+    expect(SITE_DISCLAIMER).toBe(
+      "GYS Mortgage arranges business-purpose commercial and investment real estate loans through third-party lenders. All loans are subject to lender approval and underwriting. This is not a commitment to lend. Rates and terms are subject to change. Not available for owner-occupied residential or consumer-purpose loans."
+    );
     expect(MCA_BROKER.loop).toMatch(/keep you updated on the file/);
     expect(copy).toMatch(/gabriel@gysmortgage.com/);
     expect(copy).toMatch(/\+1-646-624-4897/);

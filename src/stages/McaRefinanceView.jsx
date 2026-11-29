@@ -1,3 +1,4 @@
+import { SiteDisclaimer } from "../components/SiteDisclaimer";
 import { SiteHeader } from "../components/SiteHeader";
 import {
   MCA_BROKER,
@@ -107,6 +108,16 @@ export function McaRefinanceView() {
             <p className="mt-3">{MCA_BROKER.next}</p>
             <h3 className="mt-8 text-xl font-bold text-gys-navy">{MCA_BROKER.askTitle}</h3>
             <p className="mt-3">{MCA_BROKER.ask}</p>
+            <p className="mt-8">
+              <a
+                href={MCA_CTA.calendlyHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center justify-center rounded-full border border-gys-navy bg-gys-navy px-8 py-3 text-lg font-bold text-white transition hover:bg-white hover:text-gys-navy"
+              >
+                {MCA_CTA.brokerBookLabel}
+              </a>
+            </p>
             <p className="mt-5">
               {MCA_BROKER.contactLead}{" "}
               <a
@@ -144,12 +155,20 @@ export function McaRefinanceView() {
               {MCA_CTA.title}
             </h2>
             <p className="mt-5">{MCA_CTA.body}</p>
-            <p className="mt-8">
+            <p className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={MCA_CTA.submitHref}
                 className="inline-flex items-center justify-center rounded-full border border-gys-gold bg-gys-gold px-8 py-3 text-lg font-bold text-gys-navy transition hover:border-gys-navy hover:bg-white"
               >
                 {MCA_CTA.submitLabel}
+              </a>
+              <a
+                href={MCA_CTA.calendlyHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center justify-center rounded-full border border-gys-navy bg-gys-navy px-8 py-3 text-lg font-bold text-white transition hover:bg-white hover:text-gys-navy"
+              >
+                {MCA_CTA.bookLabel}
               </a>
             </p>
             <p className="mt-5">
@@ -187,6 +206,7 @@ export function McaRefinanceView() {
                 {MCA_CONTACT.email}
               </a>
             </p>
+            <SiteDisclaimer />
           </section>
         </article>
       </main>

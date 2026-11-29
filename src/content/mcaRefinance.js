@@ -4,10 +4,10 @@ export const MCA_PAGE = {
   title:
     "MCA Refinance With Commercial Real Estate | Bridge and Cash-Out Loans | GYS Mortgage",
   description:
-    "Own commercial or residential investment property and carrying merchant cash advance balances? GYS Mortgage arranges real estate backed bridge and cash-out loans that pay MCA balances off in full. Bridge loans can close in about 3 weeks, nationwide.",
+    "Own commercial or residential investment property and carrying merchant cash advance balances? GYS Mortgage arranges real estate backed bridge and cash-out loans that pay MCA balances off in full. Bridge loans can close in as little as 3 weeks, nationwide.",
   h1: "Refinance Merchant Cash Advance Balances With Commercial Real Estate",
   intro:
-    "If you own commercial or residential investment property, you can use a real estate backed bridge loan or cash-out refinance to pay your merchant cash advance balances off in full and move onto one longer-term loan secured by the property. GYS Mortgage arranges these loans for business owners nationwide, works alongside MCA funders and brokers, and the bridge loans we arrange can close in about 3 weeks.",
+    "If you own commercial or residential investment property, you can use a real estate backed bridge loan or cash-out refinance to pay your merchant cash advance balances off in full and move onto one longer-term loan secured by the property. GYS Mortgage arranges these loans for business owners nationwide, works alongside MCA funders and brokers, and the bridge loans we arrange can close in as little as 3 weeks.",
 };
 
 export const MCA_FIT_NEXT = [
@@ -30,7 +30,7 @@ export const MCA_STEPS = [
   },
   {
     title: "Pick the loan.",
-    body: "Depending on credit, cash flow and timing: a bridge loan, a cash-out refinance, or a 30-year loan with no financial documents. See the options below.",
+    body: "Depending on credit, cash flow and timing: a bridge loan, a cash-out refinance, or a 30-year loan with no tax returns or financial statements required. See the options below.",
   },
   {
     title: "Balances paid in full at closing.",
@@ -64,9 +64,9 @@ export const MCA_LOANS = [
     intro:
       "For owners who need money fast, including those with poor credit or no financial records.",
     points: [
-      "Can close in about 3 weeks",
+      "Can close in as little as 3 weeks",
       "50% to 60% loan-to-value",
-      "Rate: Prime + 5",
+      "Rate: Prime + 5, plus applicable points and fees; subject to change",
       "1 to 2 year term, interest only",
       "Minimal prepayment requirements",
     ],
@@ -74,13 +74,12 @@ export const MCA_LOANS = [
   },
   {
     title: "30-year loan, no financial documents",
-    intro:
-      "For owners with moderate credit or cash flow who want long-term stability.",
+    intro: "For owners who want long-term stability.",
     points: [
       "30-year term",
       "Up to 70% loan-to-value",
-      "Rate: Prime + 3/4",
-      "No financial documentation required",
+      "Rates tied to Prime; call for current pricing",
+      "No tax returns or financial statements required; based on the property.",
     ],
   },
   {
@@ -92,8 +91,8 @@ export const MCA_LOANS = [
     title: "EBITDA loan",
     intro: "For owners with strong credit and profitable financials.",
     points: [
-      "85% to 90% loan-to-value",
-      "Rate: Prime + 1/3",
+      "Higher LTV available, subject to lender approval",
+      "Rates tied to Prime; call for current pricing",
       "10 to 25 year terms, principal and interest",
       "Available nationwide",
     ],
@@ -130,7 +129,7 @@ export const MCA_FAQS = [
   {
     question: "How fast can a real estate backed loan close?",
     answer:
-      "The bridge loans we arrange can close in about 3 weeks. Longer-term loans take more time.",
+      "The bridge loans we arrange can close in as little as 3 weeks. Longer-term loans take more time.",
   },
   {
     question: "The bank turned me down. Can I still qualify?",
@@ -140,7 +139,7 @@ export const MCA_FAQS = [
   {
     question: "Do I need tax returns or financial statements?",
     answer:
-      "Not always. The 30-year loan requires no financial documentation, and the bridge loan works for owners without financial records.",
+      "Not always. The 30-year loan requires no tax returns or financial statements and is based on the property. The bridge loan works for owners without financial records.",
   },
   {
     question: "How much can I borrow?",
@@ -173,6 +172,9 @@ export const MCA_CTA = {
   body: "Tell us about the property and the current balances. We'll tell you quickly whether it works.",
   submitLabel: "Submit your deal",
   submitHref: "/quick-review",
+  bookLabel: "Book a call",
+  brokerBookLabel: "Book a call with Gabe",
+  calendlyHref: "https://calendly.com/gabriel-gysmortgage",
 };
 
 export const MCA_CONTACT = {
