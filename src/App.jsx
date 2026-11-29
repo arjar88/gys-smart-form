@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { FormPageLayout } from "./components/FormPageLayout";
+import { stageFromLocation, stageToUrl } from "./routing.js";
 import { LandingView } from "./stages/LandingView";
 import { PassView } from "./stages/PassView";
 import { RejectionView } from "./stages/RejectionView";
@@ -9,47 +10,14 @@ import { SubmissionForm } from "./stages/SubmissionForm";
 import { TermsDisclaimerView } from "./stages/TermsDisclaimerView";
 import { WebsiteView } from "./stages/WebsiteView";
 
-const PATH_BY_STAGE = {
-  landing: "/submission",
-  screener: "/quick-review",
-  form: "/full-submission",
-  rejected: "/rejected",
-  passed: "/passed",
-  website: "/",
-  privacyPolicy: "/privacy-policy",
-  termsDisclaimer: "/terms-disclaimer",
-};
-
-const STAGE_BY_PATH = {
-  "/": "website",
-  "/submission": "landing",
-  "/quick-review": "screener",
-  "/full-submission": "form",
-  "/rejected": "rejected",
-  "/passed": "passed",
-  "/privacy-policy": "privacyPolicy",
-  "/terms-disclaimer": "termsDisclaimer",
-};
-
-const STAGE_BY_HASH = {
-  "quick-review": "screener",
-  "full-submission": "form",
-  rejected: "rejected",
-  passed: "passed",
-};
-
 function locationToStage() {
-  const hashKey = window.location.hash.replace(/^#/, "");
-  if (STAGE_BY_HASH[hashKey]) {
-    return STAGE_BY_HASH[hashKey];
+  if (typeof window === "undefined") {
+    return stageFromLocation({
+      pathname: globalThis.__GYS_PRERENDER_PATH__ || "/",
+      hash: "",
+    });
   }
-
-  const path = window.location.pathname.replace(/\/$/, "") || "/";
-  return STAGE_BY_PATH[path] ?? "landing";
-}
-
-function stageToUrl(stage) {
-  return PATH_BY_STAGE[stage] ?? "/";
+  return stageFromLocation(window.location);
 }
 
 export default function App() {
