@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MISSING_TOKEN_MESSAGE, useBotGuard } from "../components/BotGuard";
 import { FormPhoneInput } from "../components/FormPhoneInput";
 import { LogoMark } from "../components/LogoMark";
+import { SiteDisclaimer } from "../components/SiteDisclaimer";
 import { SiteHeader } from "../components/SiteHeader";
 
 const CALENDLY_URL = "https://calendly.com/gabriel-gysmortgage/30min";
@@ -13,8 +14,8 @@ const programs = [
     title: "EBITDA Loan",
     intro: "Clients with strong credit and profitable financials.",
     points: [
-      "High Loan-to-Value (LTV): 85%–90%",
-      "Low rates: Prime +1/3",
+      "Higher LTV available, subject to lender approval",
+      "Competitive rates: Rates tied to Prime; call for current pricing",
       "Long terms: 10–25 years (Principal & Interest)",
       "Nationwide availability",
     ],
@@ -23,21 +24,21 @@ const programs = [
     title: "Bridge Loan",
     intro: "Clients needing fast funding with poor credit or no financial records.",
     points: [
-      "Quick 3-week close",
+      "Can close in as little as 3 weeks",
       "Low LTV: 50%–60%",
-      "Rates: Prime +5",
+      "Rates: Prime +5, plus applicable points and fees; subject to change",
       "Short terms: 1–2 years (Interest Only)",
       "Minimal prepayment requirements",
     ],
   },
   {
     title: "30-Year Loan",
-    intro: "Clients with moderate credit or cash flow seeking long-term stability.",
+    intro: "Clients seeking long-term stability.",
     points: [
       "Flexible terms: 30-year duration",
       "Moderate LTV: 70%",
-      "Rates: Prime +3/4",
-      "No financial documentation required",
+      "Rates tied to Prime; call for current pricing",
+      "No tax returns or financial statements required; based on the property.",
     ],
   },
 ];
@@ -51,13 +52,13 @@ const features = [
   },
   {
     title: "Private Lending for Every Situation",
-    body: "Specializing in non-bankable clients, we ensure access to funding when others can't.",
+    body: "Specializing in non-bankable clients, we work to find funding options when banks can't.",
     image: "/icons/money.png",
     alt: "Money icon",
   },
   {
     title: "Nationwide Expertise",
-    body: "Serving industries in all 50 states.",
+    body: "Available nationwide.",
     image: "/icons/us-map.png",
     alt: "United States map icon",
   },
@@ -450,6 +451,14 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
               ))}
             </div>
             <div className="mt-12 text-center">
+              <p className="mb-8 text-base leading-relaxed sm:text-lg">
+                <a
+                  href="/mca-refinance-commercial-real-estate"
+                  className="font-bold text-gys-navy underline decoration-gys-gold underline-offset-4 hover:text-gys-label"
+                >
+                  Refinance MCA balances with commercial real estate
+                </a>
+              </p>
               <PillButton href={CALENDLY_URL}>Schedule a Consultation</PillButton>
             </div>
           </div>
@@ -615,7 +624,14 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
             <a href="/terms-disclaimer" className="underline hover:text-gys-gold">
               Terms & Disclaimers
             </a>
+            <a
+              href="/mca-refinance-commercial-real-estate"
+              className="underline hover:text-gys-gold"
+            >
+              MCA Refinance
+            </a>
           </div>
+          <SiteDisclaimer light />
           <p className="mt-8 text-sm text-white/90">
             © 2025 by GYS Mortgage. Created by{" "}
             <a

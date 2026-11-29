@@ -76,6 +76,10 @@ describe("vercel routing", () => {
       type: "rewrite",
       destination: "/terms-disclaimer.html",
     });
+    expect(resolveRequest("/mca-refinance-commercial-real-estate", vercel)).toEqual({
+      type: "rewrite",
+      destination: "/mca-refinance-commercial-real-estate.html",
+    });
     for (const route of [
       "/submission",
       "/quick-review",
@@ -103,6 +107,12 @@ describe("vercel routing", () => {
     expect(resolveRequest("/privacy-policy.html", vercel).location).toBe("/privacy-policy");
     expect(resolveRequest("/terms-disclaimer.html", vercel).location).toBe(
       "/terms-disclaimer"
+    );
+    expect(resolveRequest("/mca-refinance-commercial-real-estate.html", vercel).location).toBe(
+      "/mca-refinance-commercial-real-estate"
+    );
+    expect(resolveRequest("/mca-refinance-commercial-real-estate/", vercel).location).toBe(
+      "/mca-refinance-commercial-real-estate"
     );
     expect(resolveRequest("/privacy-policy/", vercel).location).toBe("/privacy-policy");
     expect(resolveRequest("/subform", vercel)).toMatchObject({

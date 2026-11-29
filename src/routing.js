@@ -7,6 +7,7 @@ export const PATH_BY_STAGE = {
   website: "/",
   privacyPolicy: "/privacy-policy",
   termsDisclaimer: "/terms-disclaimer",
+  mcaRefinance: "/mca-refinance-commercial-real-estate",
 };
 
 export const STAGE_BY_PATH = {
@@ -18,6 +19,7 @@ export const STAGE_BY_PATH = {
   "/passed": "passed",
   "/privacy-policy": "privacyPolicy",
   "/terms-disclaimer": "termsDisclaimer",
+  "/mca-refinance-commercial-real-estate": "mcaRefinance",
 };
 
 export const STAGE_BY_HASH = {
