@@ -7,10 +7,11 @@ export const PUBLIC_ROUTES = [
   {
     path: "/",
     file: "index.html",
-    title: "GYS Mortgage - Fund Your Business Growth",
+    title:
+      "Own Commercial Real Estate? Unlock Cash in Weeks, Without the Bank. | GYS Mortgage",
     description:
       "GYS Mortgage is a commercial mortgage broker. We arrange business-purpose commercial and investment real estate loans nationwide, including bridge, cash-out refinance, 30-year, and SBA loans from $100K to $10M.",
-    marker: "Access the Mortgage Needed to Fund Your Business Growth",
+    marker: "Own Commercial Real Estate? Unlock Cash in Weeks, Without the Bank.",
   },
   {
     path: "/privacy-policy",
@@ -45,7 +46,7 @@ export const BUSINESS_JSON_LD = {
   "@id": `${CANONICAL_ORIGIN}/#business`,
   name: "GYS Mortgage",
   url: `${CANONICAL_ORIGIN}/`,
-  telephone: "+1-646-624-4897",
+  telephone: "+1-754-331-7905",
   email: "gabriel@gysmortgage.com",
   description:
     "GYS Mortgage is a commercial mortgage brokerage. We do not make loans or credit decisions. Instead, we arrange and facilitate financing through a network of lenders and financial institutions.",

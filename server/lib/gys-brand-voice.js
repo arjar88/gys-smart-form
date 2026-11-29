@@ -39,7 +39,7 @@ This one needs a quick manual review before we request a full submission. Gabe w
 If additional information is needed:
 Send over the missing information and we'll keep things moving.
 If appropriate, include:
-Questions? Call, text, or WhatsApp Gabe at 646-624-4897.
+Questions? Call, text, or WhatsApp Gabe at (754) 331-7905.
 
 Things to Avoid
 Never write like a corporate bank.

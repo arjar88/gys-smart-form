@@ -163,7 +163,7 @@ export const MCA_FAQS = [
   {
     question: "I'm an MCA broker. How do you work with brokers?",
     answer:
-      "When your client owns commercial or residential investment property, we can arrange a real estate backed loan that pays the MCA balances in full, so the funder is paid. We keep you updated on the file the whole way through. If you'd like to talk, reach out to Gabe directly at gabriel@gysmortgage.com or +1-646-624-4897.",
+      "When your client owns commercial or residential investment property, we can arrange a real estate backed loan that pays the MCA balances in full, so the funder is paid. We keep you updated on the file the whole way through. If you'd like to talk, reach out to Gabe directly at gabriel@gysmortgage.com or (754) 331-7905.",
   },
 ];
 
@@ -181,8 +181,8 @@ export const MCA_CONTACT = {
   name: "GYS Mortgage",
   street: "500 East Broward Boulevard, Suite 900",
   city: "Fort Lauderdale, FL 33394",
-  phoneDisplay: "+1-646-624-4897",
-  phoneHref: "tel:+16466244897",
+  phoneDisplay: "(754) 331-7905",
+  phoneHref: "tel:+17543317905",
   email: "gabriel@gysmortgage.com",
 };
 

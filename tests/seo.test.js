@@ -51,7 +51,7 @@ describe("site seo config", () => {
     expect(BUSINESS_JSON_LD["@type"]).toEqual(["FinancialService", "LocalBusiness"]);
     expect(BUSINESS_JSON_LD.name).toBe("GYS Mortgage");
     expect(BUSINESS_JSON_LD.url).toBe("https://gysmortgage.com/");
-    expect(BUSINESS_JSON_LD.telephone).toBe("+1-646-624-4897");
+    expect(BUSINESS_JSON_LD.telephone).toBe("+1-754-331-7905");
     expect(BUSINESS_JSON_LD.email).toBe("gabriel@gysmortgage.com");
     expect(BUSINESS_JSON_LD.address.streetAddress).toBe(
       "500 East Broward Blvd, Suite 900"

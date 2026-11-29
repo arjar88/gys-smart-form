@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MISSING_TOKEN_MESSAGE, useBotGuard } from "../components/BotGuard";
 import { FormPhoneInput } from "../components/FormPhoneInput";
+import { ContactDirectory } from "../components/ContactDirectory";
 import { LogoMark } from "../components/LogoMark";
 import { SiteDisclaimer } from "../components/SiteDisclaimer";
 import { SiteHeader } from "../components/SiteHeader";
@@ -401,17 +402,11 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
           <div className="absolute inset-0 bg-gys-navy/80" />
           <div className="relative mx-auto max-w-4xl text-center">
             <h1 className="font-serif text-4xl leading-tight text-gys-gold-light sm:text-5xl lg:text-6xl">
-              Access the Mortgage Needed to Fund Your Business Growth
+              Own Commercial Real Estate? Unlock Cash in Weeks, Without the Bank.
             </h1>
             <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              Your trusted partner for private commercial mortgages. We arrange
-              financing to help your business succeed.
-            </p>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              GYS Mortgage is a commercial mortgage broker. We arrange
-              business-purpose commercial and investment real estate loans
-              nationwide, from $100K to $10M, including bridge, cash-out
-              refinance, 30-year, and SBA loans.
+              We arrange business-purpose loans backed by your property&apos;s
+              equity, for owners who need capital fast.
             </p>
             <div className="mt-10">
               <PillButton href="#contact" variant="cream">
@@ -595,6 +590,9 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
                   Let&apos;s discuss your business goals and create a loan solution
                   that fits.
                 </p>
+                <div className="mt-10">
+                  <ContactDirectory />
+                </div>
               </div>
             </div>
             <div className="w-full justify-self-center lg:justify-self-end">
@@ -607,20 +605,12 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
       <footer className="bg-gys-footer px-6 py-14 text-white sm:px-10">
         <div className="mx-auto max-w-[1600px]">
           <LogoMark light />
-          <div className="mt-10 space-y-1 text-sm leading-relaxed">
-            <p className="font-bold">Contact us</p>
-            <p>Tel. +1-646-624-4897</p>
-            <p>
-              Email{" "}
-              <a
-                href="mailto:gabriel@gysmortgage.com"
-                className="text-white hover:text-gys-gold"
-              >
-                gabriel@gysmortgage.com
-              </a>
-            </p>
-            <p>500 East Broward Boulevard, Suite 900</p>
-            <p>Fort Lauderdale, FL 33394</p>
+          <div className="mt-10">
+            <ContactDirectory light />
+            <div className="mt-8 space-y-1 text-sm leading-relaxed">
+              <p>500 East Broward Boulevard, Suite 900</p>
+              <p>Fort Lauderdale, FL 33394</p>
+            </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <a href="/privacy-policy" className="underline hover:text-gys-gold">
