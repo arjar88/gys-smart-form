@@ -20,7 +20,7 @@ export function resolveIssueKey(reason) {
   }
   if (
     text.includes("land requires a zip code population") ||
-    text.includes("population of at least 75")
+    text.includes("population of at least 5,000")
   ) {
     return ISSUE.LAND;
   }
@@ -95,7 +95,7 @@ function quickIssueAndQuestion(issueKey, reason) {
     case ISSUE.LAND:
       return {
         issue:
-          "I see the property is vacant land, which we don't arrange financing for in areas with a population below 75,000.",
+          "I see the property is vacant land, which we don't arrange financing for in areas with a population below 5,000.",
         question:
           "Does the borrower own another commercial or investment property we could look at?",
       };

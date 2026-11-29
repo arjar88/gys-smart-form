@@ -98,7 +98,7 @@
     property_estimated_value: "500000"
     debt_on_property: "100000"
     expected_result: MANUAL_REVIEW
-    expected_reason: "Land requires a ZIP code population of at least 75,000"
+    expected_reason: "Land requires a ZIP code population of at least 5,000"
 
 - description: "Quick — Zero property value requires review"
   vars:
@@ -330,7 +330,7 @@
     borrower_name: "Sam Cooper"
     business_name: "Cooper Land LLC"
     expected_result: MANUAL_REVIEW
-    expected_reason: "Land requires a ZIP code population of at least 75,000"
+    expected_reason: "Land requires a ZIP code population of at least 5,000"
 
 - description: "Full — Zero property value requires review"
   vars:
@@ -525,7 +525,7 @@
     property_estimated_value: "800000"
     debt_on_property: "0"
     expected_result: MANUAL_REVIEW
-    expected_reason: "Land requires a ZIP code population of at least 75,000"
+    expected_reason: "Land requires a ZIP code population of at least 5,000"
 
 - description: "Quick — Land with huge equity but low population still requires review"
   vars:
@@ -536,7 +536,7 @@
     property_estimated_value: "5000000"
     debt_on_property: "0"
     expected_result: MANUAL_REVIEW
-    expected_reason: "Land requires a ZIP code population of at least 75,000"
+    expected_reason: "Land requires a ZIP code population of at least 5,000"
 
 - description: "Quick — Primary Residence ignores strong equity"
   vars:
@@ -754,7 +754,7 @@
     borrower_name: "Sam Cooper"
     business_name: "Cooper Land LLC"
     expected_result: MANUAL_REVIEW
-    expected_reason: "Land requires a ZIP code population of at least 75,000"
+    expected_reason: "Land requires a ZIP code population of at least 5,000"
 
 - description: "Full — Land with huge equity but low population still requires review"
   vars:
@@ -767,7 +767,7 @@
     borrower_name: "Sam Cooper"
     business_name: "Cooper Land LLC"
     expected_result: MANUAL_REVIEW
-    expected_reason: "Land requires a ZIP code population of at least 75,000"
+    expected_reason: "Land requires a ZIP code population of at least 5,000"
 
 - description: "Full — Primary Residence ignores strong equity"
   vars:

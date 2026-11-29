@@ -20,7 +20,7 @@ const FRIENDLY_REASONS = [
   },
   {
     match: /land requires a zip code population/i,
-    text: "This vacant land is in an area with a population below our 75,000 minimum.",
+    text: "This vacant land is in an area with a population below our 5,000 minimum.",
   },
   {
     match: /address does not match/i,
