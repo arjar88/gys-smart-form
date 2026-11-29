@@ -17,16 +17,16 @@ export function TermsDisclaimerView() {
             <p>
               Welcome to GYS Mortgage. By using this website (
               <a
-                href="https://www.gysmortgage.com"
+                href="https://gysmortgage.com"
                 className="underline hover:text-gys-navy"
               >
-                www.gysmortgage.com
+                gysmortgage.com
               </a>
               ) or engaging with our services, you agree to the following terms:
             </p>
 
             <section>
-              <p>1. General Use</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">1. General Use</h2>
               <p className="mt-3">
                 The content on this website is provided for informational purposes only. It
                 should not be considered financial, legal, or tax advice. Always consult with
@@ -35,7 +35,7 @@ export function TermsDisclaimerView() {
             </section>
 
             <section>
-              <p>2. Broker, Not a Lender</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">2. Broker, Not a Lender</h2>
               <p className="mt-3">
                 GYS Mortgage is a commercial mortgage brokerage. We do not make loans or
                 credit decisions. Instead, we arrange and facilitate financing through a
@@ -48,7 +48,7 @@ export function TermsDisclaimerView() {
             </section>
 
             <section>
-              <p>3. No Warranties</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">3. No Warranties</h2>
               <p className="mt-3">
                 While we make reasonable efforts to ensure accuracy, we do not guarantee that
                 information on this site is complete, current, or error-free. Use of this site
@@ -57,7 +57,7 @@ export function TermsDisclaimerView() {
             </section>
 
             <section>
-              <p>4. Limitation of Liability</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">4. Limitation of Liability</h2>
               <p className="mt-3">
                 To the fullest extent permitted by law, GYS Mortgage is not liable for any
                 losses, damages, or claims that may arise from use of this site, reliance on
@@ -66,7 +66,7 @@ export function TermsDisclaimerView() {
             </section>
 
             <section>
-              <p>5. Third-Party Links</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">5. Third-Party Links</h2>
               <p className="mt-3">
                 Our website may include links to other websites. These links are provided for
                 convenience only. We are not responsible for the content or privacy practices
@@ -75,16 +75,16 @@ export function TermsDisclaimerView() {
             </section>
 
             <section>
-              <p>6. Communications Consent</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">6. Communications Consent</h2>
               <p className="mt-3">
-                By providing your contact information, you consent to receive communications
-                (including SMS, phone calls, and emails) from GYS Mortgage. Standard message
-                and data rates may apply. You may opt out at any time.
+                By providing your contact information, you agree we may contact you by email
+                or phone about your inquiry. We send text messages only if you opt in.
+                Standard message and data rates may apply. You may opt out at any time.
               </p>
             </section>
 
             <section>
-              <p>7. Changes to Terms</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">7. Changes to Terms</h2>
               <p className="mt-3">
                 We may update these Terms &amp; Disclaimer at any time. Updated versions will
                 be posted here with a revised effective date.
@@ -92,7 +92,7 @@ export function TermsDisclaimerView() {
             </section>
 
             <section>
-              <p>8. Contact Us</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">8. Contact Us</h2>
               <p className="mt-3">
                 For questions about these Terms &amp; Disclaimer, please contact us:
               </p>
@@ -133,8 +133,8 @@ export function TermsDisclaimerView() {
               <p className="mt-3">
                 By providing your consent to receive SMS communications, you acknowledge and
                 agree to receive text messages from GYS Mortgage at the phone number you
-                provide. Information obtained as part of the SMS consent process will not be
-                shared with third parties.
+                provide. We do not sell or rent SMS consent, or share it for another
+                company&apos;s marketing.
               </p>
 
               <p className="mt-5">3. Types of SMS Communications</p>
@@ -143,17 +143,9 @@ export function TermsDisclaimerView() {
                 communications related to the following:
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-6">
-                <li>
-                  Customers and Guests: Updates regarding your orders, deliveries, or other
-                  relevant information.
-                </li>
-                <li>
-                  Job Applicants: Information about your application status, onboarding
-                  materials, or other employment-related updates.
-                </li>
+                <li>Follow-up about an inquiry you sent us</li>
                 <li>Appointment reminders</li>
-                <li>Follow-up messages</li>
-                <li>Billing inquiries (if applicable)</li>
+                <li>Other messages you opted in to receive</li>
               </ul>
 
               <p className="mt-5">4. Opt-In Method</p>

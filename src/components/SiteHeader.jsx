@@ -1,6 +1,6 @@
 import { LogoMark } from "./LogoMark";
 
-const CALENDLY_URL = "https://calendly.com/gabriel-gysmortgage/30min";
+const CALENDLY_URL = "https://calendly.com/gabriel-gysmortgage";
 
 function ArrowButton({ children, href }) {
   return (

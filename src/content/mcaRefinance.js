@@ -53,7 +53,7 @@ export const MCA_PROPERTY =
 export const MCA_EXCLUDED = "What we don't do: primary residences and rural land.";
 
 export const MCA_FIT_CLOSE =
-  "We look at every file honestly. A real estate loan works best when the property has real equity and the business has a clear plan for the payment. If a file isn't a fit, we'll say so on the first call.";
+  "We look at every file honestly. A real estate loan works best when the property has real equity and the business has a clear plan for the payment. If a file isn't a fit, we'll say so.";
 
 export const MCA_PROGRAMS_INTRO =
   "GYS Mortgage is based in Fort Lauderdale, Florida, and arranges loans nationwide. These are the programs listed on our homepage. Rates and terms change with the market and depend on the property, the borrower and the lender, and every loan is subject to approval.";

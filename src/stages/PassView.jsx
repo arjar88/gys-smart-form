@@ -6,8 +6,8 @@ export function PassView({ onContinue }) {
     <FormContainer title="The Deal Looks Good">
       <div className="space-y-6">
         <p className="text-[15px] leading-relaxed text-gys-label/90">
-          Based on the property details you submitted, this file passed the
-          quick review and looks worth moving forward.
+          Based on the property details you submitted, this file fits the quick
+          review and looks worth moving forward. This is not a loan approval.
         </p>
 
         <p className="border-t border-gys-input-border pt-6 text-[15px] leading-relaxed text-gys-label/70">

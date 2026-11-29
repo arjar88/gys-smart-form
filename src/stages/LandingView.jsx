@@ -33,8 +33,8 @@ export function LandingView({ onQuickReview, onFullSubmission }) {
               Quick Review
             </h2>
             <p className="text-[14px] leading-relaxed text-gys-label/60">
-              Not sure if your deal qualifies? Enter a few property details and
-              we&apos;ll check it against our criteria instantly.
+              Not sure if your deal is a fit? Enter a few property details and
+              we&apos;ll check it against our criteria.
             </p>
           </button>
 
