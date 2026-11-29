@@ -1,4 +1,4 @@
-export const CALENDLY_URL = "https://calendly.com/gabriel-gysmortgage/30min";
+export const CALENDLY_URL = "https://calendly.com/gabriel-gysmortgage";
 
 const ISSUE = {
   PRIMARY_RESIDENCE: "primary_residence",
@@ -88,14 +88,14 @@ function quickIssueAndQuestion(issueKey, reason) {
     case ISSUE.PRIMARY_RESIDENCE:
       return {
         issue:
-          "I see this is the borrower's primary residence, which we don't lend against.",
+          "I see this is the borrower's primary residence, which we don't arrange financing for.",
         question:
           "Does the borrower own another commercial or investment property we could look at?",
       };
     case ISSUE.LAND:
       return {
         issue:
-          "I see the property is vacant land, which we don't lend against in areas with a population below 75,000.",
+          "I see the property is vacant land, which we don't arrange financing for in areas with a population below 75,000.",
         question:
           "Does the borrower own another commercial or investment property we could look at?",
       };
@@ -124,14 +124,14 @@ function fullIssueAndQuestion(issueKey, reason) {
   switch (issueKey) {
     case ISSUE.PRIMARY_RESIDENCE:
       return {
-        issue: "I see this is your primary residence, which we don't lend against.",
+        issue: "I see this is your primary residence, which we don't arrange financing for.",
         question:
           "Do you own another commercial or investment property we could look at?",
       };
     case ISSUE.LAND:
       return {
         issue:
-          "I see the property is vacant land, which we don't lend against in this area.",
+          "I see the property is vacant land, which we don't arrange financing for in this area.",
         question:
           "Do you own another commercial or investment property we could look at?",
       };

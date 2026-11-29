@@ -8,7 +8,7 @@ const FRIENDLY_REASONS = [
   },
   {
     match: /primary residence/i,
-    text: "This appears to be a primary residence, which we don't lend against.",
+    text: "This appears to be a primary residence, which we don't arrange financing for.",
   },
   {
     match: /ground-up construction/i,

@@ -39,8 +39,16 @@ function inject(template, route, body) {
         `<script type="application/ld+json">${JSON.stringify(block).replaceAll("<", "\\u003c")}</script>`
     )
     .join("\n    ");
+  const canonical = canonicalUrl(route.path);
   const headExtras = [
-    `<link rel="canonical" href="${escapeHtml(canonicalUrl(route.path))}" />`,
+    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
+    `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
+    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
     `<meta name="gys-prerender-path" content="${escapeHtml(route.path)}" />`,
     jsonScripts,
   ].join("\n    ");

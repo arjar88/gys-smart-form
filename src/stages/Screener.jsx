@@ -94,7 +94,7 @@ export function Screener({ onPass, onFail, onBack }) {
         onFail(
           submitPayload,
           result.reason ||
-            "Your submission did not meet our initial lending criteria."
+            "Your submission did not meet our initial review criteria."
         );
       }
     } catch (err) {
@@ -123,8 +123,8 @@ export function Screener({ onPass, onFail, onBack }) {
       }
     >
       <p className="mb-8 text-[15px] leading-relaxed text-gys-label/80">
-        Enter your property details and we&apos;ll instantly check if your deal
-        fits our lending criteria — before you gather any borrower information.
+        Enter your property details and we&apos;ll check if your deal fits our
+        criteria — before you gather any borrower information.
       </p>
 
       <form id="screener-form" onSubmit={handleSubmit} className="space-y-2">

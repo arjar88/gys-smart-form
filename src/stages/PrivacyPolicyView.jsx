@@ -19,37 +19,37 @@ export function PrivacyPolicyView() {
               explains how we collect, use, and protect your information when you visit
               our website{" "}
               <a
-                href="https://www.gysmortgage.com"
+                href="https://gysmortgage.com"
                 className="underline hover:text-gys-navy"
               >
-                www.gysmortgage.com
+                gysmortgage.com
               </a>{" "}
               or interact with our services, including text message communications.
             </p>
 
             <section>
-              <p>1. Information We Collect</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">1. Information We Collect</h2>
               <p className="mt-3">
                 We may collect the following information when you interact with us:
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-6">
                 <li>
                   Personal Information you provide (such as name, email, phone number, or
-                  business details) when you complete a contact form or opt in to receive
-                  messages.
+                  business and property details) when you complete a contact form, quick
+                  review, or full submission, or when you opt in to receive messages.
                 </li>
                 <li>
-                  Automatically Collected Information such as IP address, browser type, and
-                  usage data via cookies or analytics tools.
+                  Technical details our website host may log, such as IP address and browser
+                  type, when you visit the site.
                 </li>
               </ul>
             </section>
 
             <section>
-              <p>2. How We Use Your Information</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">2. How We Use Your Information</h2>
               <p className="mt-3">We use your information to:</p>
               <ul className="mt-3 list-disc space-y-2 pl-6">
-                <li>Respond to your inquiries and provide mortgage/loan-related services.</li>
+                <li>Respond to your inquiries and arrange financing.</li>
                 <li>
                   Send you updates and information (by email, phone, or SMS) that you have
                   consented to receive.
@@ -59,7 +59,7 @@ export function PrivacyPolicyView() {
             </section>
 
             <section>
-              <p>3. Text Messaging (SMS/MMS)</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">3. Text Messaging (SMS/MMS)</h2>
               <ul className="mt-3 list-disc space-y-2 pl-6">
                 <li>
                   By providing your phone number and opting in, you consent to receive text
@@ -81,15 +81,20 @@ export function PrivacyPolicyView() {
             </section>
 
             <section>
-              <p>4. Sharing of Information</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">4. Sharing of Information</h2>
               <p className="mt-3">
-                We do not sell, rent, or share your personal information or SMS consent with
-                third parties, except as required by law or to protect our rights.
+                We do not sell or rent your personal information or SMS consent. To review an
+                inquiry and reply to you, we share the details you submit with service
+                providers we use: Pipedrive, to keep a record of the inquiry; Resend, to send
+                email; and OpenAI, for an automated first look at property details on the
+                quick review and full submission forms. We may also disclose information if
+                the law requires it or to protect our rights. We do not share SMS consent or
+                your phone number with third parties for their own marketing.
               </p>
             </section>
 
             <section>
-              <p>5. Data Security</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">5. Data Security</h2>
               <p className="mt-3">
                 We take reasonable measures to protect your personal information. However, no
                 system is 100% secure.
@@ -97,7 +102,7 @@ export function PrivacyPolicyView() {
             </section>
 
             <section>
-              <p>6. Your Rights</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">6. Your Rights</h2>
               <p className="mt-3">
                 You may request access to, update, or delete your personal information at
                 any time. For SMS, you may reply STOP to unsubscribe.
@@ -105,7 +110,7 @@ export function PrivacyPolicyView() {
             </section>
 
             <section>
-              <p>7. Updates</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">7. Updates</h2>
               <p className="mt-3">
                 We may update this Privacy Policy from time to time. The updated version
                 will be posted here with a revised effective date.
@@ -113,7 +118,7 @@ export function PrivacyPolicyView() {
             </section>
 
             <section>
-              <p>8. Contact Us</p>
+              <h2 className="text-[15px] font-normal leading-relaxed">8. Contact Us</h2>
               <p className="mt-3">
                 If you have questions about this Privacy Policy, please contact us at:
               </p>

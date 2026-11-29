@@ -9,7 +9,7 @@ export const PUBLIC_ROUTES = [
     file: "index.html",
     title: "GYS Mortgage - Fund Your Business Growth",
     description:
-      "Your trusted partner for private commercial mortgages. We provide innovative, flexible funding solutions to help your business succeed.",
+      "GYS Mortgage is a commercial mortgage broker. We arrange business-purpose commercial and investment real estate loans nationwide, including bridge, cash-out refinance, 30-year, and SBA loans from $100K to $10M.",
     marker: "Access the Mortgage Needed to Fund Your Business Growth",
   },
   {

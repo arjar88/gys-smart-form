@@ -156,7 +156,7 @@ export default async function handler(req, res) {
       result: "MANUAL_REVIEW",
       reason:
         formatReviewBreakdown(flagged) ||
-        "Your submission does not meet our current lending criteria.",
+        "Your submission does not meet our current review criteria.",
     });
   } catch (err) {
     log.error("Request failed", err);

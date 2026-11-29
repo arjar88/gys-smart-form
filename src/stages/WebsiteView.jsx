@@ -5,7 +5,7 @@ import { LogoMark } from "../components/LogoMark";
 import { SiteDisclaimer } from "../components/SiteDisclaimer";
 import { SiteHeader } from "../components/SiteHeader";
 
-const CALENDLY_URL = "https://calendly.com/gabriel-gysmortgage/30min";
+const CALENDLY_URL = "https://calendly.com/gabriel-gysmortgage";
 const TESTIMONIALS_BG_URL =
   "https://static.wixstatic.com/media/11062b_6ca2b81a96324a81b4be0388bbe57197~mv2.jpg/v1/fill/w_1800,h_1200,al_c,q_85,enc_avif,quality_auto/11062b_6ca2b81a96324a81b4be0388bbe57197~mv2.jpg";
 
@@ -51,7 +51,7 @@ const features = [
     alt: "Handshake icon",
   },
   {
-    title: "Private Lending for Every Situation",
+    title: "Private Financing for Every Situation",
     body: "Specializing in non-bankable clients, we work to find funding options when banks can't.",
     image: "/icons/money.png",
     alt: "Money icon",
@@ -343,7 +343,7 @@ function ContactForm() {
       </div>
       <div className="mt-4 space-y-2 text-xs leading-relaxed sm:text-sm">
         <p>
-          By checking this box, I consent to receive conversational SMS from GYS
+          By selecting this option, I consent to receive conversational SMS from GYS
           Mortgage. Reply STOP to opt-out; Reply HELP for support. Message &amp;
           data rates may apply; Messaging frequency may vary.
         </p>
@@ -353,14 +353,14 @@ function ContactForm() {
             href="/privacy-policy"
             className="text-gys-primary underline hover:text-gys-navy"
           >
-            https://www.gysmortgage.com/privacy-policy
+            https://gysmortgage.com/privacy-policy
           </a>{" "}
           to see our privacy policy and{" "}
           <a
             href="/terms-disclaimer"
             className="text-gys-primary underline hover:text-gys-navy"
           >
-            https://www.gysmortgage.com/terms-disclaimer
+            https://gysmortgage.com/terms-disclaimer
           </a>{" "}
           for our Terms of Service.
         </p>
@@ -404,9 +404,14 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
               Access the Mortgage Needed to Fund Your Business Growth
             </h1>
             <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              Your trusted partner for private commercial mortgages. We provide
-              innovative, flexible funding solutions to help your business
-              succeed.
+              Your trusted partner for private commercial mortgages. We arrange
+              financing to help your business succeed.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+              GYS Mortgage is a commercial mortgage broker. We arrange
+              business-purpose commercial and investment real estate loans
+              nationwide, from $100K to $10M, including bridge, cash-out
+              refinance, 30-year, and SBA loans.
             </p>
             <div className="mt-10">
               <PillButton href="#contact" variant="cream">
@@ -510,11 +515,11 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
             <div>
               <SectionHeading
                 title="How we help SMBs thrive"
-                body="We specialize in providing flexible, private lending solutions for small and medium-sized business owners across the U.S. Whether you're expanding your operations, acquiring a new property, or leveraging assets for business growth, we have the expertise and resources to help."
+                body="We arrange flexible financing for small and medium-sized business owners across the U.S. Whether you're expanding your operations, acquiring a new property, or leveraging assets for business growth, we have the expertise and resources to help."
               />
               <div className="mt-8">
                 <ArrowButton onClick={onQuickReview} variant="navy">
-                  Get in Touch
+                  Get Started
                 </ArrowButton>
               </div>
             </div>
