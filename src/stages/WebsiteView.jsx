@@ -402,11 +402,11 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
           <div className="absolute inset-0 bg-gys-navy/80" />
           <div className="relative mx-auto max-w-4xl text-center">
             <h1 className="font-serif text-4xl leading-tight text-gys-gold-light sm:text-5xl lg:text-6xl">
-              Own Commercial Real Estate? Unlock Cash in Weeks, Without the Bank.
+              Bank Said No? If You Own Real Estate, You Have Options.
             </h1>
             <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              We arrange business-purpose loans backed by your property&apos;s
-              equity, for owners who need capital fast.
+              We arrange loans against your commercial or investment property,
+              often in weeks, when the bank can&apos;t help.
             </p>
             <div className="mt-10">
               <PillButton href="#contact" variant="cream">

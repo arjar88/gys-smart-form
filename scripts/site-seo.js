@@ -8,10 +8,10 @@ export const PUBLIC_ROUTES = [
     path: "/",
     file: "index.html",
     title:
-      "Own Commercial Real Estate? Unlock Cash in Weeks, Without the Bank. | GYS Mortgage",
+      "Bank Said No? If You Own Real Estate, You Have Options. | GYS Mortgage",
     description:
       "GYS Mortgage is a commercial mortgage broker. We arrange business-purpose commercial and investment real estate loans nationwide, including bridge, cash-out refinance, 30-year, and SBA loans from $100K to $10M.",
-    marker: "Own Commercial Real Estate? Unlock Cash in Weeks, Without the Bank.",
+    marker: "Bank Said No? If You Own Real Estate, You Have Options.",
   },
   {
     path: "/privacy-policy",
