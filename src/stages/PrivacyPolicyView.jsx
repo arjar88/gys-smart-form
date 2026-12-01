@@ -135,8 +135,8 @@ export function PrivacyPolicyView() {
                 </p>
                 <p>
                   Phone:{" "}
-                  <a href="tel:+16466244897" className="underline hover:text-gys-navy">
-                    +1 (646) 624-4897
+                  <a href="tel:+17543317905" className="underline hover:text-gys-navy">
+                    (754) 331-7905
                   </a>
                 </p>
               </div>

@@ -88,6 +88,7 @@ describe("MCA refinance copy", () => {
     );
     expect(MCA_BROKER.loop).toMatch(/keep you updated on the file/);
     expect(copy).toMatch(/gabriel@gysmortgage.com/);
-    expect(copy).toMatch(/\+1-646-624-4897/);
+    expect(copy).toMatch(/\(754\) 331-7905/);
+    expect(copy).not.toContain(["6", "4", "6", "-", "6", "2", "4"].join(""));
   });
 });

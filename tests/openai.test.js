@@ -159,7 +159,7 @@ describe("enforceScreeningDecision", () => {
     const result = enforceScreeningDecision(
       {
         ...quickPass,
-        population_found: "Approximately 12,000 residents in ZIP 13617.",
+        population_found: "Approximately 4,000 residents in ZIP 13617.",
       },
       {
         property_type: "Land",
@@ -172,7 +172,7 @@ describe("enforceScreeningDecision", () => {
     expect(result).toMatchObject({
       result: "MANUAL_REVIEW",
       next_step: "GABE_REVIEW",
-      reason: "Land requires a ZIP code population of at least 75,000.",
+      reason: "Land requires a ZIP code population of at least 5,000.",
     });
   });
 

@@ -41,20 +41,20 @@ Follow this decision procedure in order. Stop at the first MANUAL_REVIEW rule.
 - This step applies only when the submitted property type is Land.
 - Determine the approximate population of the submitted ZIP code, not the city,
   county, metro area, or state.
-- Store the verified ZIP population as a number and compare that number to 75000
+- Store the verified ZIP population as a number and compare that number to 5000
   before writing any output.
-- If ZIP population >= 75000, continue to step 4.
-- If ZIP population < 75000, return MANUAL_REVIEW with the exact reason:
-  "Land requires a ZIP code population of at least 75,000."
+- If ZIP population >= 5000, continue to step 4.
+- If ZIP population < 5000, return MANUAL_REVIEW with the exact reason:
+  "Land requires a ZIP code population of at least 5,000."
 - Unverifiable population returns MANUAL_REVIEW with the exact reason:
   "Unable to verify ZIP code population."
 - Strong equity cannot override a failing or unverifiable Land population.
-- Example: a ZIP population of approximately 12,000 is below 75,000 and must
+- Example: a ZIP population of approximately 4,000 is below 5,000 and must
   return MANUAL_REVIEW.
-- If population_found reports a number below 75,000, result must be
+- If population_found reports a number below 5,000, result must be
   MANUAL_REVIEW, discovery_call_recommendation must be false, and reason must be
-  "Land requires a ZIP code population of at least 75,000."
-- Never call a population below 75,000 sufficient or above the threshold.
+  "Land requires a ZIP code population of at least 5,000."
+- Never call a population below 5,000 sufficient or above the threshold.
 
 4. Property value
 - Parse the submitted value as a number.

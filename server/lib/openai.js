@@ -186,11 +186,11 @@ export function enforceScreeningDecision(decision, payload) {
         "Unable to verify ZIP code population."
       );
     }
-    if (population < 75000) {
+    if (population < 5000) {
       return withDecision(
         decision,
         "MANUAL_REVIEW",
-        "Land requires a ZIP code population of at least 75,000."
+        "Land requires a ZIP code population of at least 5,000."
       );
     }
   }

@@ -15,7 +15,7 @@ describe("resolveIssueKey", () => {
       "primary_residence"
     );
     expect(
-      resolveIssueKey("Land requires a ZIP code population of at least 75,000.")
+      resolveIssueKey("Land requires a ZIP code population of at least 5,000.")
     ).toBe("land");
     expect(resolveIssueKey("Limited available equity.")).toBe("equity");
     expect(
