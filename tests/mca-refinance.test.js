@@ -14,6 +14,7 @@ import {
   MCA_PROPERTY,
   MCA_STEPS,
 } from "../src/content/mcaRefinance.js";
+import { CONTACT_LABELS, WIRE_WARNING } from "../src/components/ContactDirectory.jsx";
 import { SITE_DISCLAIMER } from "../src/components/SiteDisclaimer.jsx";
 import { PUBLIC_ROUTES, canonicalUrl, sitemapXml } from "../scripts/site-seo.js";
 
@@ -88,6 +89,16 @@ describe("MCA refinance copy", () => {
     );
     expect(MCA_BROKER.loop).toMatch(/keep you updated on the file/);
     expect(copy).toMatch(/gabriel@gysmortgage.com/);
+    expect(WIRE_WARNING).toBe(
+      "Wire instructions never change by email. Always confirm by phone with Simon before sending funds."
+    );
+    expect(CONTACT_LABELS.office).toBe("Main office");
+    expect(CONTACT_LABELS.gabe).toBe("Referral partners and deal inquiries");
+    expect(CONTACT_LABELS.gabeDetail).toBe("Submit a deal or check on a file.");
+    expect(CONTACT_LABELS.simon).toBe("Wire confirmations and title requests");
+    expect(CONTACT_LABELS.simonDetail).toBe("Closing, title and lender questions.");
+    expect(CONTACT_LABELS.gabe).not.toBe("Submit a deal or check on your file");
+    expect(CONTACT_LABELS.simon).not.toBe("Title, closing and wire confirmations");
     expect(copy).toMatch(/\(754\) 331-7905/);
     expect(copy).not.toContain(["6", "4", "6", "-", "6", "2", "4"].join(""));
   });

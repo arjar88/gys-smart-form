@@ -1,3 +1,4 @@
+import { ContactDirectory } from "../components/ContactDirectory";
 import { SiteDisclaimer } from "../components/SiteDisclaimer";
 import { SiteHeader } from "../components/SiteHeader";
 import {
@@ -193,19 +194,9 @@ export function McaRefinanceView() {
             <p className="font-bold text-gys-navy">{MCA_CONTACT.name}</p>
             <p className="mt-2">{MCA_CONTACT.street}</p>
             <p>{MCA_CONTACT.city}</p>
-            <p className="mt-2">
-              Tel.{" "}
-              <a href={MCA_CONTACT.phoneHref} className="underline hover:text-gys-navy">
-                {MCA_CONTACT.phoneDisplay}
-              </a>
-              {" · "}
-              <a
-                href={`mailto:${MCA_CONTACT.email}`}
-                className="underline hover:text-gys-navy"
-              >
-                {MCA_CONTACT.email}
-              </a>
-            </p>
+            <div className="mt-6">
+              <ContactDirectory />
+            </div>
             <SiteDisclaimer />
           </section>
         </article>
