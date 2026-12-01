@@ -6,14 +6,16 @@ const office = {
 
 const people = [
   {
-    label: "Submit a deal or check on your file",
+    label: "Referral partners and deal inquiries",
+    detail: "Submit a deal or check on a file.",
     name: "Gabe Grubin",
     phone: "(754) 331-7905",
     href: "tel:+17543317905",
     email: "gabriel@gysmortgage.com",
   },
   {
-    label: "Title, closing and wire confirmations",
+    label: "Wire confirmations and title requests",
+    detail: "Closing, title and lender questions.",
     name: "Simon Naiman",
     phone: "(954) 787-2279",
     href: "tel:+19547872279",
@@ -23,6 +25,14 @@ const people = [
 
 export const WIRE_WARNING =
   "Wire instructions never change by email. Always confirm by phone with Simon before sending funds.";
+
+export const CONTACT_LABELS = {
+  office: office.label,
+  gabe: people[0].label,
+  gabeDetail: people[0].detail,
+  simon: people[1].label,
+  simonDetail: people[1].detail,
+};
 
 export function ContactDirectory({ light = false }) {
   const muted = light ? "text-white/80" : "text-gys-label/75";
@@ -43,6 +53,7 @@ export function ContactDirectory({ light = false }) {
       {people.map((person) => (
         <div key={person.email}>
           <p className={`text-base ${muted}`}>{person.label}</p>
+          <p className="mt-1">{person.detail}</p>
           <p className="mt-1 font-bold">{person.name}</p>
           <p className="mt-1">
             <a href={person.href} className={`${link} text-xl`}>
