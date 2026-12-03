@@ -2,6 +2,7 @@ import { useState } from "react";
 import { MISSING_TOKEN_MESSAGE, useBotGuard } from "../components/BotGuard";
 import { FormPhoneInput } from "../components/FormPhoneInput";
 import { ContactDirectory } from "../components/ContactDirectory";
+import { QuickOpinionLine } from "../components/QuickOpinionLine";
 import { LogoMark } from "../components/LogoMark";
 import { SiteDisclaimer } from "../components/SiteDisclaimer";
 import { SiteHeader } from "../components/SiteHeader";
@@ -513,9 +514,12 @@ export function WebsiteView({ onQuickReview, onFullSubmission }) {
                 body="We arrange flexible financing for small and medium-sized business owners across the U.S. Whether you're expanding your operations, acquiring a new property, or leveraging assets for business growth, we have the expertise and resources to help."
               />
               <div className="mt-8">
-                <ArrowButton onClick={onQuickReview} variant="navy">
+                <ArrowButton onClick={onFullSubmission} variant="navy">
                   Get Started
                 </ArrowButton>
+              </div>
+              <div className="mt-4">
+                <QuickOpinionLine />
               </div>
             </div>
             <div className="overflow-hidden rounded-[2rem] bg-gys-gold/40 shadow-sm">
