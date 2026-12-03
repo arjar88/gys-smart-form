@@ -1,3 +1,7 @@
+/**
+ * ARCHIVED with the quick-review path. Not rendered while
+ * QUICK_REVIEW_ARCHIVED is true in src/archived/quickReview.js.
+ */
 import { FormContainer } from "../components/FormContainer";
 import { SubmitButton } from "../components/SubmitButton";
 

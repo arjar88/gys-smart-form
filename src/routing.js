@@ -1,3 +1,5 @@
+import { archivedStage } from "./archived/quickReview.js";
+
 export const PATH_BY_STAGE = {
   landing: "/submission",
   screener: "/quick-review",
@@ -36,11 +38,11 @@ export function normalizePath(pathname) {
 export function stageFromLocation(locationLike) {
   const hashKey = String(locationLike?.hash || "").replace(/^#/, "");
   if (STAGE_BY_HASH[hashKey]) {
-    return STAGE_BY_HASH[hashKey];
+    return archivedStage(STAGE_BY_HASH[hashKey]);
   }
 
   const path = normalizePath(locationLike?.pathname);
-  return STAGE_BY_PATH[path] ?? "landing";
+  return archivedStage(STAGE_BY_PATH[path] ?? "landing");
 }
 
 export function stageToUrl(stage) {

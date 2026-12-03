@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { FormPageLayout } from "./components/FormPageLayout";
+import { archivedStage } from "./archived/quickReview.js";
 import { stageFromLocation, stageToUrl } from "./routing.js";
 import { LandingView } from "./stages/LandingView";
 import { PassView } from "./stages/PassView";
@@ -27,8 +28,9 @@ export default function App() {
   const [rejectionReason, setRejectionReason] = useState("");
 
   const navigateToStage = useCallback((newStage) => {
-    setStage(newStage);
-    window.history.pushState({ stage: newStage }, "", stageToUrl(newStage));
+    const nextStage = archivedStage(newStage);
+    setStage(nextStage);
+    window.history.pushState({ stage: nextStage }, "", stageToUrl(nextStage));
   }, []);
 
   useEffect(() => {
