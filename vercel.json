@@ -3,6 +3,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
+    { "source": "/plan", "destination": "/cash-flow-plan", "permanent": false },
+    { "source": "/plan/", "destination": "/cash-flow-plan", "permanent": false },
+    { "source": "/cash-flow-plan.html", "destination": "/cash-flow-plan", "permanent": true },
+    { "source": "/cash-flow-plan/", "destination": "/cash-flow-plan", "permanent": true },
     { "source": "/subform", "destination": "/submission", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true },
@@ -17,6 +21,7 @@
     { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
     { "source": "/terms-disclaimer", "destination": "/terms-disclaimer.html" },
     { "source": "/mca-refinance-commercial-real-estate", "destination": "/mca-refinance-commercial-real-estate.html" },
+    { "source": "/cash-flow-plan", "destination": "/cash-flow-plan.html" },
     {
       "source": "/((?!api/|@.*|__.*|.*\\..*).*)",
       "destination": "/spa.html"

@@ -80,6 +80,10 @@ describe("vercel routing", () => {
       type: "rewrite",
       destination: "/mca-refinance-commercial-real-estate.html",
     });
+    expect(resolveRequest("/cash-flow-plan", vercel)).toEqual({
+      type: "rewrite",
+      destination: "/cash-flow-plan.html",
+    });
     for (const route of [
       "/submission",
       "/quick-review",
@@ -115,6 +119,11 @@ describe("vercel routing", () => {
       "/mca-refinance-commercial-real-estate"
     );
     expect(resolveRequest("/privacy-policy/", vercel).location).toBe("/privacy-policy");
+    expect(resolveRequest("/plan", vercel)).toMatchObject({
+      type: "redirect",
+      status: 307,
+      location: "/cash-flow-plan",
+    });
     expect(resolveRequest("/subform", vercel)).toMatchObject({
       type: "redirect",
       status: 308,

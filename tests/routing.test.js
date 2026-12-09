@@ -17,6 +17,7 @@ describe("stageFromLocation", () => {
     expect(
       stageFromLocation({ pathname: "/mca-refinance-commercial-real-estate", hash: "" })
     ).toBe("mcaRefinance");
+    expect(stageFromLocation({ pathname: "/cash-flow-plan", hash: "" })).toBe("cashFlowPlan");
   });
 
   it("maps the form flow and falls back to the submission landing", () => {
@@ -46,6 +47,7 @@ describe("stageFromLocation", () => {
     expect(stageToUrl("privacyPolicy")).toBe("/privacy-policy");
     expect(stageToUrl("termsDisclaimer")).toBe("/terms-disclaimer");
     expect(stageToUrl("landing")).toBe("/submission");
+    expect(stageToUrl("cashFlowPlan")).toBe("/cash-flow-plan");
   });
 });
 
