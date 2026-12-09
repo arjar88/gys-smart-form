@@ -5,6 +5,7 @@ import { LandingView } from "./stages/LandingView";
 import { PassView } from "./stages/PassView";
 import { RejectionView } from "./stages/RejectionView";
 import { Screener } from "./stages/Screener";
+import { CashFlowPlanView } from "./stages/CashFlowPlanView";
 import { McaRefinanceView } from "./stages/McaRefinanceView";
 import { PrivacyPolicyView } from "./stages/PrivacyPolicyView";
 import { SubmissionForm } from "./stages/SubmissionForm";
@@ -102,6 +103,10 @@ export default function App() {
 
   if (stage === "mcaRefinance") {
     return <McaRefinanceView />;
+  }
+
+  if (stage === "cashFlowPlan") {
+    return <CashFlowPlanView />;
   }
 
   if (stage === "form") {

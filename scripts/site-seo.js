@@ -1,4 +1,5 @@
 import { MCA_FAQ_JSON_LD, MCA_PAGE, MCA_PATH } from "../src/content/mcaRefinance.js";
+import { PAGE_SUBHEAD, PAGE_TITLE, PAGE_HEADLINE } from "../src/lib/cashFlowPlan.js";
 
 // Canonical host is the apex domain. www.gysmortgage.com 308s to https://gysmortgage.com/.
 export const CANONICAL_ORIGIN = "https://gysmortgage.com";
@@ -36,6 +37,13 @@ export const PUBLIC_ROUTES = [
     description: MCA_PAGE.description,
     marker: MCA_PAGE.h1,
     jsonLd: [MCA_FAQ_JSON_LD],
+  },
+  {
+    path: "/cash-flow-plan",
+    file: "cash-flow-plan.html",
+    title: PAGE_TITLE,
+    description: PAGE_SUBHEAD,
+    marker: PAGE_HEADLINE,
   },
 ];
 
