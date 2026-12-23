@@ -15,6 +15,7 @@ const INITIAL = {
   property_type: "",
   property_estimated_value: "",
   debt_on_property: "",
+  business_name: "",
   referral_partner_name: "",
   referral_partner_email: "",
   referral_partner_number: "",
@@ -67,11 +68,18 @@ export function Screener({ onPass, onFail, onBack }) {
       setError(MISSING_TOKEN_MESSAGE);
       return;
     }
+    const businessName = String(form.business_name || "").trim();
+    if (!businessName) {
+      setError("Please complete all required fields.");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
     const submitPayload = {
       ...form,
+      business_name: businessName,
       additional_properties: additionalProperties,
     };
 
@@ -169,6 +177,14 @@ export function Screener({ onPass, onFail, onBack }) {
             value={form.debt_on_property}
             onChange={handleChange}
             placeholder="Current Debt on Property"
+            required
+          />
+          <FormField
+            label="Business Name"
+            name="business_name"
+            value={form.business_name}
+            onChange={handleChange}
+            placeholder="LLC or operating business name"
             required
           />
         </FormSection>

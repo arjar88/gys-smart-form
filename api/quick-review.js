@@ -15,6 +15,17 @@ import { QUICK_REVIEW_SYSTEM_PROMPT } from "../server/lib/prompts/quick-review.j
 
 const log = createLogger("quick-review");
 
+function sanitizeBusinessName(value) {
+  return String(value ?? "").trim();
+}
+
+function sanitizeQuickReviewPayload(payload) {
+  return {
+    ...payload,
+    business_name: sanitizeBusinessName(payload?.business_name),
+  };
+}
+
 function buildQuickReviewProperties(payload) {
   const primary = {
     label: "Property 1",
@@ -87,12 +98,17 @@ export default async function handler(req, res) {
       });
     }
 
-    const payload = stripGuardFields(req.body);
+    const payload = sanitizeQuickReviewPayload(stripGuardFields(req.body));
+
+    if (!payload.business_name) {
+      return res.status(400).json({ error: "Please complete all required fields." });
+    }
 
     log.info("Request received", {
       propertyAddress: payload.property_address,
       zipCode: payload.zip_code,
       propertyType: payload.property_type,
+      businessName: payload.business_name,
       referralPartnerEmail: payload.referral_partner_email,
     });
 

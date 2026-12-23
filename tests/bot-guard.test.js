@@ -38,6 +38,7 @@ const deal = {
   property_type: "Commercial",
   property_estimated_value: "500000",
   debt_on_property: "100000",
+  business_name: "Oak Holdings LLC",
   referral_partner_email: "victim@gmail.com",
 };
 
