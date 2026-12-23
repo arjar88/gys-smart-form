@@ -45,6 +45,7 @@ const samplePayload = {
   property_type: "Commercial",
   property_estimated_value: "500000",
   debt_on_property: "100000",
+  business_name: "Oak Holdings LLC",
   referral_partner_name: "Jane RP",
   referral_partner_email: "jane@example.com",
   referral_partner_number: "+15551234567",
@@ -115,11 +116,12 @@ describe("quick-review handler", () => {
       expect.objectContaining({
         to: ["jane@example.com"],
         cc: [],
-        subject: "Quick Review — 123 Main St",
+        subject: "Quick Review — Oak Holdings LLC — 123 Main St",
       })
     );
     const emailText = sendEmail.mock.calls[0][0].text;
     expect(emailText).toContain("Hey Jane,");
+    expect(emailText).toContain("Business Name: Oak Holdings LLC");
     expect(emailText).toContain("not be enough equity");
     expect(emailText).toContain("Are those numbers correct?");
     expect(emailText).toContain("Gabe\nGYS Mortgage");
@@ -127,7 +129,7 @@ describe("quick-review handler", () => {
     expect(emailText).not.toContain("The following property requires review:");
     expect(waitUntil).toHaveBeenCalledOnce();
     expect(submitToPipedrive).toHaveBeenCalledWith(
-      { ...samplePayload, business_name: "" },
+      samplePayload,
       {
         stageId: MANUAL_REVIEW_STAGE_ID,
         reviewBreakdown: [
@@ -165,12 +167,21 @@ describe("quick-review handler", () => {
       expect.objectContaining({
         to: ["jane@example.com"],
         cc: [],
-        subject: "Quick Review — 123 Main St",
+        subject: "Quick Review — Oak Holdings LLC — 123 Main St",
         text: expect.stringContaining("primary residence"),
       })
     );
     expect(sendEmail.mock.calls[0][0].text).toContain("Gabe\nGYS Mortgage");
-    expect(submitToPipedrive).toHaveBeenCalledOnce();
+    expect(sendEmail.mock.calls[0][0].text).toContain(
+      "Business Name: Oak Holdings LLC"
+    );
+    expect(submitToPipedrive).toHaveBeenCalledWith(
+      expect.objectContaining({ business_name: "Oak Holdings LLC" }),
+      expect.objectContaining({
+        includeBorrower: false,
+        noteTitle: "Quick Review Submission",
+      })
+    );
   });
 
   it("falls back to worker email when referral partner email is missing", async () => {
@@ -272,16 +283,23 @@ describe("quick-review handler", () => {
 
     expect(sendEmail).toHaveBeenCalledOnce();
     expect(sendEmail.mock.calls[0][0].subject).toBe(
-      "Quick Review — 456 Oak Ave"
+      "Quick Review — Oak Holdings LLC — 456 Oak Ave"
     );
     const emailText = sendEmail.mock.calls[0][0].text;
     expect(emailText).toContain("Hey Jane,");
+    expect(emailText).toContain("Business Name: Oak Holdings LLC");
     expect(emailText).toContain("not be enough equity");
     expect(emailText).not.toContain("Additional Properties");
-    expect(submitToPipedrive).toHaveBeenCalledOnce();
+    expect(submitToPipedrive).toHaveBeenCalledWith(
+      expect.objectContaining({
+        business_name: "Oak Holdings LLC",
+        additional_properties: multiPayload.additional_properties,
+      }),
+      expect.any(Object)
+    );
   });
 
-  it("accepts an optional business_name and forwards the trimmed value to Pipedrive and email", async () => {
+  it("trims a valid business_name and forwards it to Pipedrive and email", async () => {
     callOpenAI.mockResolvedValue({
       result: "MANUAL_REVIEW",
       reason: "Limited available equity.",
@@ -314,48 +332,29 @@ describe("quick-review handler", () => {
     );
   });
 
-  it("treats omitted or empty business_name as blank for backward compatibility", async () => {
-    callOpenAI.mockResolvedValue({
-      result: "MANUAL_REVIEW",
-      reason: "Limited available equity.",
-    });
+  it.each([
+    ["missing", undefined],
+    ["empty", ""],
+    ["whitespace-only", "   "],
+  ])("rejects %s business_name with 400", async (_label, businessName) => {
+    const body = { ...samplePayload };
+    if (businessName === undefined) {
+      delete body.business_name;
+    } else {
+      body.business_name = businessName;
+    }
 
-    const omittedRes = createMockRes();
-    await handler({ method: "POST", body: samplePayload }, omittedRes);
+    const res = createMockRes();
+    await handler({ method: "POST", body }, res);
 
-    expect(omittedRes.statusCode).toBe(200);
-    expect(omittedRes.body.result).toBe("MANUAL_REVIEW");
-    expect(sendEmail.mock.calls[0][0].subject).toBe("Quick Review — 123 Main St");
-    expect(sendEmail.mock.calls[0][0].text).not.toContain("Business Name:");
-    expect(submitToPipedrive).toHaveBeenCalledWith(
-      expect.objectContaining({ business_name: "" }),
-      expect.any(Object)
-    );
-
-    vi.clearAllMocks();
-    submitToPipedrive.mockResolvedValue({ success: true, dealId: 12345 });
-    callOpenAI.mockResolvedValue({
-      result: "MANUAL_REVIEW",
-      reason: "Limited available equity.",
-    });
-
-    const emptyRes = createMockRes();
-    await handler(
-      { method: "POST", body: { ...samplePayload, business_name: "   " } },
-      emptyRes
-    );
-
-    expect(emptyRes.statusCode).toBe(200);
-    expect(emptyRes.body.result).toBe("MANUAL_REVIEW");
-    expect(sendEmail.mock.calls[0][0].subject).toBe("Quick Review — 123 Main St");
-    expect(sendEmail.mock.calls[0][0].text).not.toContain("Business Name:");
-    expect(submitToPipedrive).toHaveBeenCalledWith(
-      expect.objectContaining({ business_name: "" }),
-      expect.any(Object)
-    );
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toEqual({ error: "Please complete all required fields." });
+    expect(callOpenAI).not.toHaveBeenCalled();
+    expect(sendEmail).not.toHaveBeenCalled();
+    expect(submitToPipedrive).not.toHaveBeenCalled();
   });
 
-  it("still returns PASS when business_name is omitted", async () => {
+  it("returns PASS with a valid business_name so Full Submission can carry it over", async () => {
     callOpenAI.mockResolvedValue({
       result: "PASS",
       summary: "Looks good",
@@ -366,6 +365,34 @@ describe("quick-review handler", () => {
 
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ result: "PASS", summary: "Looks good" });
+    expect(sendEmail).not.toHaveBeenCalled();
+    expect(submitToPipedrive).not.toHaveBeenCalled();
+  });
+
+  it("keeps a valid business_name on multi-property PASS submissions", async () => {
+    const multiPayload = {
+      ...samplePayload,
+      additional_properties: [
+        {
+          property_address: "456 Oak Ave",
+          zip_code: "10002",
+          property_type: "Multifamily",
+          property_estimated_value: "800000",
+          debt_on_property: "150000",
+        },
+      ],
+    };
+
+    callOpenAI
+      .mockResolvedValueOnce({ result: "PASS", summary: "Good primary" })
+      .mockResolvedValueOnce({ result: "PASS", summary: "Good additional" });
+
+    const res = createMockRes();
+    await handler({ method: "POST", body: multiPayload }, res);
+
+    expect(callOpenAI).toHaveBeenCalledTimes(2);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toEqual({ result: "PASS", summary: "Good primary" });
     expect(sendEmail).not.toHaveBeenCalled();
     expect(submitToPipedrive).not.toHaveBeenCalled();
   });

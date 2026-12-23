@@ -68,11 +68,18 @@ export function Screener({ onPass, onFail, onBack }) {
       setError(MISSING_TOKEN_MESSAGE);
       return;
     }
+    const businessName = String(form.business_name || "").trim();
+    if (!businessName) {
+      setError("Please complete all required fields.");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
     const submitPayload = {
       ...form,
+      business_name: businessName,
       additional_properties: additionalProperties,
     };
 
@@ -173,11 +180,12 @@ export function Screener({ onPass, onFail, onBack }) {
             required
           />
           <FormField
-            label="Business Name (optional)"
+            label="Business Name"
             name="business_name"
             value={form.business_name}
             onChange={handleChange}
             placeholder="LLC or operating business name"
+            required
           />
         </FormSection>
 

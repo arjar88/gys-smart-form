@@ -100,6 +100,10 @@ export default async function handler(req, res) {
 
     const payload = sanitizeQuickReviewPayload(stripGuardFields(req.body));
 
+    if (!payload.business_name) {
+      return res.status(400).json({ error: "Please complete all required fields." });
+    }
+
     log.info("Request received", {
       propertyAddress: payload.property_address,
       zipCode: payload.zip_code,
