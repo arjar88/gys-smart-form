@@ -10,12 +10,12 @@ import { SubmitButton } from "../components/SubmitButton";
 import { PROPERTY_TYPE_OPTIONS } from "../constants/qualificationCriteria";
 
 const INITIAL = {
+  business_name: "",
   property_address: "",
   zip_code: "",
   property_type: "",
   property_estimated_value: "",
   debt_on_property: "",
-  business_name: "",
   referral_partner_name: "",
   referral_partner_email: "",
   referral_partner_number: "",
@@ -139,6 +139,14 @@ export function Screener({ onPass, onFail, onBack }) {
         {guard.honeypot}
         <FormSection title="Property Details">
           <FormField
+            label="Business Name"
+            name="business_name"
+            value={form.business_name}
+            onChange={handleChange}
+            placeholder="LLC or operating business name"
+            required
+          />
+          <FormField
             label="Property Address"
             name="property_address"
             value={form.property_address}
@@ -177,14 +185,6 @@ export function Screener({ onPass, onFail, onBack }) {
             value={form.debt_on_property}
             onChange={handleChange}
             placeholder="Current Debt on Property"
-            required
-          />
-          <FormField
-            label="Business Name"
-            name="business_name"
-            value={form.business_name}
-            onChange={handleChange}
-            placeholder="LLC or operating business name"
             required
           />
         </FormSection>
