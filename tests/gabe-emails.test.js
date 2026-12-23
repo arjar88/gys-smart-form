@@ -79,6 +79,33 @@ describe("buildQuickManualReviewEmail", () => {
     expect(email.text).toContain("Are those numbers correct?");
     expect(email.text).toContain("Gabe\nGYS Mortgage");
     expect(email.text).not.toContain("GYS Mortgage Team");
+    expect(email.text).not.toContain("Business Name:");
+  });
+
+  it("includes business name in the subject and body when provided", () => {
+    const email = buildQuickManualReviewEmail({
+      payload: { ...payload, business_name: "Oak Holdings LLC" },
+      reason: "Limited available equity.",
+      address: "123 Main St",
+    });
+
+    expect(email.subject).toBe(
+      "Quick Review — Oak Holdings LLC — 123 Main St"
+    );
+    expect(email.text).toContain("Business Name: Oak Holdings LLC");
+    expect(email.text).toContain("Hey Jane,");
+    expect(email.text).toContain("Gabe\nGYS Mortgage");
+  });
+
+  it("omits business name from the email when blank", () => {
+    const email = buildQuickManualReviewEmail({
+      payload: { ...payload, business_name: "   " },
+      reason: "Limited available equity.",
+      address: "123 Main St",
+    });
+
+    expect(email.subject).toBe("Quick Review — 123 Main St");
+    expect(email.text).not.toContain("Business Name:");
   });
 
   it("builds primary residence email", () => {

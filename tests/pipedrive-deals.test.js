@@ -231,6 +231,36 @@ describe("addDealNote", () => {
     expect(body.content).toContain("Phone: N/A");
     expect(body.content).toContain("Email: N/A");
   });
+
+  it("includes business name on a Quick Review note when provided", async () => {
+    await addDealNote(
+      { ...notePayload, business_name: "Oak Holdings LLC" },
+      999,
+      "test-token",
+      [],
+      "Quick Review Submission"
+    );
+
+    const body = JSON.parse(pipedriveRequest.mock.calls[0][2].body);
+    expect(body.content).toContain("Quick Review Submission");
+    expect(body.content).toContain("Company: Oak Holdings LLC");
+  });
+
+  it("falls back to N/A on a Quick Review note when business name is missing", async () => {
+    const { business_name: _businessName, ...payloadWithoutBusiness } =
+      notePayload;
+
+    await addDealNote(
+      payloadWithoutBusiness,
+      999,
+      "test-token",
+      [],
+      "Quick Review Submission"
+    );
+
+    const body = JSON.parse(pipedriveRequest.mock.calls[0][2].body);
+    expect(body.content).toContain("Company: N/A");
+  });
 });
 
 describe("setSubmissionNoteId", () => {

@@ -167,14 +167,18 @@ export function pickPassTemplateId(seed = Date.now()) {
 export function buildQuickManualReviewEmail({ payload, reason, address }) {
   const rpFirst = firstName(payload?.referral_partner_name);
   const propertyAddress = address || payload?.property_address || "N/A";
+  const businessName = String(payload?.business_name || "").trim();
   const issueKey = resolveIssueKey(reason);
   const { issue, question } = quickIssueAndQuestion(issueKey, reason);
 
-  const subject = `Quick Review — ${propertyAddress}`;
+  const subject = businessName
+    ? `Quick Review — ${businessName} — ${propertyAddress}`
+    : `Quick Review — ${propertyAddress}`;
+  const businessLine = businessName ? `\nBusiness Name: ${businessName}\n` : "";
   const text = `Hey ${rpFirst},
 
 Thanks for submitting this.
-
+${businessLine}
 ${issue} ${question}
 
 Gabe

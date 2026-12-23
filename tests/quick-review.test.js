@@ -126,20 +126,23 @@ describe("quick-review handler", () => {
     expect(emailText).not.toContain("GYS Mortgage Team");
     expect(emailText).not.toContain("The following property requires review:");
     expect(waitUntil).toHaveBeenCalledOnce();
-    expect(submitToPipedrive).toHaveBeenCalledWith(samplePayload, {
-      stageId: MANUAL_REVIEW_STAGE_ID,
-      reviewBreakdown: [
-        {
-          label: "Property 1",
-          address: "123 Main St",
-          result: "MANUAL_REVIEW",
-          reason: "Limited available equity.",
-          summary: "Needs Gabe review",
-        },
-      ],
-      includeBorrower: false,
-      noteTitle: "Quick Review Submission",
-    });
+    expect(submitToPipedrive).toHaveBeenCalledWith(
+      { ...samplePayload, business_name: "" },
+      {
+        stageId: MANUAL_REVIEW_STAGE_ID,
+        reviewBreakdown: [
+          {
+            label: "Property 1",
+            address: "123 Main St",
+            result: "MANUAL_REVIEW",
+            reason: "Limited available equity.",
+            summary: "Needs Gabe review",
+          },
+        ],
+        includeBorrower: false,
+        noteTitle: "Quick Review Submission",
+      }
+    );
   });
 
   it("folds DECLINE into manual review (no separate decline path)", async () => {
@@ -276,5 +279,94 @@ describe("quick-review handler", () => {
     expect(emailText).toContain("not be enough equity");
     expect(emailText).not.toContain("Additional Properties");
     expect(submitToPipedrive).toHaveBeenCalledOnce();
+  });
+
+  it("accepts an optional business_name and forwards the trimmed value to Pipedrive and email", async () => {
+    callOpenAI.mockResolvedValue({
+      result: "MANUAL_REVIEW",
+      reason: "Limited available equity.",
+      summary: "Needs Gabe review",
+    });
+
+    const res = createMockRes();
+    await handler(
+      {
+        method: "POST",
+        body: { ...samplePayload, business_name: "  Oak Holdings LLC  " },
+      },
+      res
+    );
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.result).toBe("MANUAL_REVIEW");
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: "Quick Review — Oak Holdings LLC — 123 Main St",
+        text: expect.stringContaining("Business Name: Oak Holdings LLC"),
+      })
+    );
+    expect(submitToPipedrive).toHaveBeenCalledWith(
+      expect.objectContaining({ business_name: "Oak Holdings LLC" }),
+      expect.objectContaining({
+        includeBorrower: false,
+        noteTitle: "Quick Review Submission",
+      })
+    );
+  });
+
+  it("treats omitted or empty business_name as blank for backward compatibility", async () => {
+    callOpenAI.mockResolvedValue({
+      result: "MANUAL_REVIEW",
+      reason: "Limited available equity.",
+    });
+
+    const omittedRes = createMockRes();
+    await handler({ method: "POST", body: samplePayload }, omittedRes);
+
+    expect(omittedRes.statusCode).toBe(200);
+    expect(omittedRes.body.result).toBe("MANUAL_REVIEW");
+    expect(sendEmail.mock.calls[0][0].subject).toBe("Quick Review — 123 Main St");
+    expect(sendEmail.mock.calls[0][0].text).not.toContain("Business Name:");
+    expect(submitToPipedrive).toHaveBeenCalledWith(
+      expect.objectContaining({ business_name: "" }),
+      expect.any(Object)
+    );
+
+    vi.clearAllMocks();
+    submitToPipedrive.mockResolvedValue({ success: true, dealId: 12345 });
+    callOpenAI.mockResolvedValue({
+      result: "MANUAL_REVIEW",
+      reason: "Limited available equity.",
+    });
+
+    const emptyRes = createMockRes();
+    await handler(
+      { method: "POST", body: { ...samplePayload, business_name: "   " } },
+      emptyRes
+    );
+
+    expect(emptyRes.statusCode).toBe(200);
+    expect(emptyRes.body.result).toBe("MANUAL_REVIEW");
+    expect(sendEmail.mock.calls[0][0].subject).toBe("Quick Review — 123 Main St");
+    expect(sendEmail.mock.calls[0][0].text).not.toContain("Business Name:");
+    expect(submitToPipedrive).toHaveBeenCalledWith(
+      expect.objectContaining({ business_name: "" }),
+      expect.any(Object)
+    );
+  });
+
+  it("still returns PASS when business_name is omitted", async () => {
+    callOpenAI.mockResolvedValue({
+      result: "PASS",
+      summary: "Looks good",
+    });
+
+    const res = createMockRes();
+    await handler({ method: "POST", body: samplePayload }, res);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toEqual({ result: "PASS", summary: "Looks good" });
+    expect(sendEmail).not.toHaveBeenCalled();
+    expect(submitToPipedrive).not.toHaveBeenCalled();
   });
 });

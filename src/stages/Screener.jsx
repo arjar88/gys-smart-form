@@ -15,6 +15,7 @@ const INITIAL = {
   property_type: "",
   property_estimated_value: "",
   debt_on_property: "",
+  business_name: "",
   referral_partner_name: "",
   referral_partner_email: "",
   referral_partner_number: "",
@@ -170,6 +171,13 @@ export function Screener({ onPass, onFail, onBack }) {
             onChange={handleChange}
             placeholder="Current Debt on Property"
             required
+          />
+          <FormField
+            label="Business Name (optional)"
+            name="business_name"
+            value={form.business_name}
+            onChange={handleChange}
+            placeholder="LLC or operating business name"
           />
         </FormSection>
 
