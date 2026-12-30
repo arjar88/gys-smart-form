@@ -35,8 +35,8 @@ export function PrivacyPolicyView() {
               <ul className="mt-3 list-disc space-y-2 pl-6">
                 <li>
                   Personal Information you provide (such as name, email, phone number, or
-                  business and property details) when you complete a contact form, quick
-                  review, or full submission, or when you opt in to receive messages.
+                  business and property details) when you complete a contact form or full
+                  submission, or when you opt in to receive messages.
                 </li>
                 <li>
                   Technical details our website host may log, such as IP address and browser
@@ -87,7 +87,7 @@ export function PrivacyPolicyView() {
                 inquiry and reply to you, we share the details you submit with service
                 providers we use: Pipedrive, to keep a record of the inquiry; Resend, to send
                 email; and OpenAI, for an automated first look at property details on the
-                quick review and full submission forms. We may also disclose information if
+                full submission form. We may also disclose information if
                 the law requires it or to protect our rights. We do not share SMS consent or
                 your phone number with third parties for their own marketing.
               </p>

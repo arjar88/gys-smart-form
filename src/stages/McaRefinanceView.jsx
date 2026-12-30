@@ -1,4 +1,5 @@
 import { ContactDirectory } from "../components/ContactDirectory";
+import { QuickOpinionLine } from "../components/QuickOpinionLine";
 import { SiteDisclaimer } from "../components/SiteDisclaimer";
 import { SiteHeader } from "../components/SiteHeader";
 import {
@@ -172,6 +173,7 @@ export function McaRefinanceView() {
                 {MCA_CTA.bookLabel}
               </a>
             </p>
+            <QuickOpinionLine className="mt-5 text-gys-label" />
             <p className="mt-5">
               {MCA_BROKER.contactLead}{" "}
               <a

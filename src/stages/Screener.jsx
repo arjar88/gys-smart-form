@@ -1,3 +1,7 @@
+/**
+ * ARCHIVED with the quick-review path. Not rendered while
+ * QUICK_REVIEW_ARCHIVED is true in src/archived/quickReview.js.
+ */
 import { useState } from "react";
 import { MISSING_TOKEN_MESSAGE, useBotGuard } from "../components/BotGuard";
 import { FormContainer } from "../components/FormContainer";

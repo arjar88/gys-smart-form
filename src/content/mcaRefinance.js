@@ -21,7 +21,7 @@ export const MCA_STEPS = [
     body: "The address, what it's worth, and what's owed on it. Also list each MCA position and its current balance.",
   },
   {
-    title: "Quick review.",
+    title: "We look at the numbers.",
     body: "We look at the property and the balances to see if the numbers work.",
   },
   {
@@ -171,7 +171,7 @@ export const MCA_CTA = {
   title: "See if your property can refinance your MCA balances",
   body: "Tell us about the property and the current balances. We'll tell you quickly whether it works.",
   submitLabel: "Submit your deal",
-  submitHref: "/quick-review",
+  submitHref: "/full-submission",
   bookLabel: "Book a call",
   brokerBookLabel: "Book a call with Gabe",
   calendlyHref: "https://calendly.com/gabriel-gysmortgage",

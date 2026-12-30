@@ -19,19 +19,19 @@ describe("stageFromLocation", () => {
     ).toBe("mcaRefinance");
   });
 
-  it("maps the form flow and falls back to the submission landing", () => {
-    expect(stageFromLocation({ pathname: "/submission", hash: "" })).toBe("landing");
-    expect(stageFromLocation({ pathname: "/quick-review", hash: "" })).toBe("screener");
+  it("sends the archived quick-review path to the full submission", () => {
+    expect(stageFromLocation({ pathname: "/submission", hash: "" })).toBe("form");
+    expect(stageFromLocation({ pathname: "/quick-review", hash: "" })).toBe("form");
     expect(stageFromLocation({ pathname: "/full-submission", hash: "" })).toBe("form");
-    expect(stageFromLocation({ pathname: "/rejected", hash: "" })).toBe("rejected");
-    expect(stageFromLocation({ pathname: "/passed", hash: "" })).toBe("passed");
-    expect(stageFromLocation({ pathname: "/unknown", hash: "" })).toBe("landing");
+    expect(stageFromLocation({ pathname: "/rejected", hash: "" })).toBe("form");
+    expect(stageFromLocation({ pathname: "/passed", hash: "" })).toBe("form");
+    expect(stageFromLocation({ pathname: "/unknown", hash: "" })).toBe("form");
+    expect(stageFromLocation({ pathname: "/", hash: "#quick-review" })).toBe("form");
   });
 
-  it("lets legacy hash routes override the pathname", () => {
-    expect(stageFromLocation({ pathname: "/", hash: "#quick-review" })).toBe("screener");
-    expect(stageFromLocation({ pathname: "/privacy-policy", hash: "#passed" })).toBe(
-      "passed"
+  it("lets the remaining legacy hash route override the pathname", () => {
+    expect(stageFromLocation({ pathname: "/privacy-policy", hash: "#full-submission" })).toBe(
+      "form"
     );
   });
 

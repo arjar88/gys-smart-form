@@ -80,13 +80,7 @@ describe("vercel routing", () => {
       type: "rewrite",
       destination: "/mca-refinance-commercial-real-estate.html",
     });
-    for (const route of [
-      "/submission",
-      "/quick-review",
-      "/full-submission",
-      "/rejected",
-      "/passed",
-    ]) {
+    for (const route of ["/full-submission", "/rejected", "/passed"]) {
       expect(resolveRequest(route, vercel)).toEqual({
         type: "rewrite",
         destination: "/spa.html",
@@ -118,7 +112,17 @@ describe("vercel routing", () => {
     expect(resolveRequest("/subform", vercel)).toMatchObject({
       type: "redirect",
       status: 308,
-      location: "/submission",
+      location: "/full-submission",
+    });
+    expect(resolveRequest("/quick-review", vercel)).toMatchObject({
+      type: "redirect",
+      status: 307,
+      location: "/full-submission",
+    });
+    expect(resolveRequest("/submission", vercel)).toMatchObject({
+      type: "redirect",
+      status: 307,
+      location: "/full-submission",
     });
   });
 });

@@ -1,3 +1,7 @@
+/**
+ * ARCHIVED with the quick-review path. Not rendered while
+ * QUICK_REVIEW_ARCHIVED is true in src/archived/quickReview.js.
+ */
 export function LandingView({ onQuickReview, onFullSubmission }) {
   return (
     <div className="mx-auto w-full max-w-[760px] px-4 py-6 sm:px-6">

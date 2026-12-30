@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MISSING_TOKEN_MESSAGE, useBotGuard } from "../components/BotGuard";
 import { FormContainer } from "../components/FormContainer";
+import { QuickOpinionLine } from "../components/QuickOpinionLine";
 import { FormField } from "../components/FormField";
 import { FormNumberField } from "../components/FormNumberField";
 import { FormPhoneInput } from "../components/FormPhoneInput";
@@ -145,6 +146,7 @@ export function SubmissionForm({ initialData, onBack }) {
         </div>
       }
     >
+      <QuickOpinionLine className="mb-6 text-gys-label" />
       <form id="submission-form" onSubmit={handleSubmit} className="space-y-2">
         {guard.honeypot}
         <FormSection title="Referral Partner Info" largeTitle>
