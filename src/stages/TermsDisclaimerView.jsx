@@ -1,4 +1,4 @@
-import { SiteDisclaimer } from "../components/SiteDisclaimer";
+import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
 export function TermsDisclaimerView() {
@@ -185,8 +185,8 @@ export function TermsDisclaimerView() {
             </section>
           </div>
         </article>
-        <SiteDisclaimer />
       </main>
+      <SiteFooter />
     </div>
   );
 }
