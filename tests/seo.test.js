@@ -27,6 +27,15 @@ describe("site seo config", () => {
     for (const route of PUBLIC_ROUTES) {
       expect(xml).toContain(`<loc>${canonicalUrl(route.path)}</loc>`);
     }
+    const blocks = xml.match(/<url>[\s\S]*?<\/url>/g) || [];
+    expect(blocks).toHaveLength(PUBLIC_ROUTES.length);
+    for (const block of blocks) {
+      expect(block).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    }
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml).toContain(
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    );
     for (const blocked of [
       "/submission",
       "/quick-review",

@@ -1,5 +1,5 @@
 import { ContactDirectory } from "../components/ContactDirectory";
-import { SiteDisclaimer } from "../components/SiteDisclaimer";
+import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import {
   MCA_BROKER,
@@ -197,10 +197,10 @@ export function McaRefinanceView() {
             <div className="mt-6">
               <ContactDirectory />
             </div>
-            <SiteDisclaimer />
           </section>
         </article>
       </main>
+      <SiteFooter />
     </div>
   );
 }

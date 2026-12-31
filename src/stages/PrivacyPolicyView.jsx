@@ -1,4 +1,4 @@
-import { SiteDisclaimer } from "../components/SiteDisclaimer";
+import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
 export function PrivacyPolicyView() {
@@ -143,8 +143,8 @@ export function PrivacyPolicyView() {
             </section>
           </div>
         </article>
-        <SiteDisclaimer />
       </main>
+      <SiteFooter />
     </div>
   );
 }

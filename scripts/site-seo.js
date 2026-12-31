@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { MCA_FAQ_JSON_LD, MCA_PAGE, MCA_PATH } from "../src/content/mcaRefinance.js";
 
 // Canonical host is the apex domain. www.gysmortgage.com 308s to https://gysmortgage.com/.
@@ -69,9 +70,59 @@ export function robotsTxt() {
   return `User-agent: *\nAllow: /\n\nSitemap: ${CANONICAL_ORIGIN}/sitemap.xml\n`;
 }
 
-export function sitemapXml() {
-  const urls = PUBLIC_ROUTES.map(
-    (route) => `  <url>\n    <loc>${canonicalUrl(route.path)}</loc>\n  </url>`
-  ).join("\n");
+const PAGE_SOURCES = {
+  "/": [
+    "src/stages/WebsiteView.jsx",
+    "src/components/SiteHeader.jsx",
+    "src/components/SiteFooter.jsx",
+  ],
+  "/privacy-policy": [
+    "src/stages/PrivacyPolicyView.jsx",
+    "src/components/SiteHeader.jsx",
+    "src/components/SiteFooter.jsx",
+  ],
+  "/terms-disclaimer": [
+    "src/stages/TermsDisclaimerView.jsx",
+    "src/components/SiteHeader.jsx",
+    "src/components/SiteFooter.jsx",
+  ],
+  [MCA_PATH]: [
+    "src/stages/McaRefinanceView.jsx",
+    "src/content/mcaRefinance.js",
+    "src/components/SiteHeader.jsx",
+    "src/components/SiteFooter.jsx",
+  ],
+};
+
+function todayStamp(now = new Date()) {
+  return now.toISOString().slice(0, 10);
+}
+
+function gitChangeDate(file) {
+  try {
+    const stamp = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(stamp) ? stamp : "";
+  } catch {
+    return "";
+  }
+}
+
+// Sitemap is written during the build. Prefer each page's latest git change date.
+export function lastmodFor(routePath, now = new Date()) {
+  const dates = (PAGE_SOURCES[routePath] || [])
+    .map(gitChangeDate)
+    .filter(Boolean)
+    .sort();
+  return dates.at(-1) || todayStamp(now);
+}
+
+export function sitemapXml(now = new Date()) {
+  const urls = PUBLIC_ROUTES.map((route) => {
+    const lastmod = lastmodFor(route.path, now);
+    return `  <url>\n    <loc>${canonicalUrl(route.path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+  }).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }

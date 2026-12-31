@@ -28,6 +28,12 @@ export function SiteHeader() {
           >
             Programs
           </a>
+          <a
+            href="/mca-refinance-commercial-real-estate"
+            className="hidden text-sm uppercase tracking-[0.16em] text-white/75 transition hover:text-gys-gold md:inline"
+          >
+            Refinance with your property
+          </a>
           <ArrowButton href={CALENDLY_URL}>Book a Consultation</ArrowButton>
         </div>
       </div>
